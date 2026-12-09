@@ -7,7 +7,6 @@ import { Dust } from "./Dust";
 import { MEDIA } from "@/data/media";
 import { getEvent, HACKATHON_ROUNDS } from "@/data/events";
 import { parallax, useGsap } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
 const CODE = [
   "cart.add(sku)",
@@ -53,14 +52,14 @@ export function Hackathon() {
                 className="absolute -top-[9%] left-0 h-[118%] w-full object-cover"
               />
             </div>
-            <div aria-hidden className="pointer-events-none absolute -inset-6">
+            <div aria-hidden className="pointer-events-none absolute -inset-y-6 -inset-x-2 sm:-inset-x-6">
               {CODE.map((c, i) => (
                 <span
                   key={c}
                   data-par={6 + i * 5}
                   className="glass hud absolute px-3 py-2 text-electric-soft normal-case tracking-normal"
                   style={{
-                    left: `${[-4, 62, 8, 70, 30, -2][i]}%`,
+                    left: `${[-1, 60, 8, 68, 28, -1][i]}%`,
                     top: `${[6, -4, 88, 70, 100, 48][i]}%`,
                   }}
                 >
@@ -117,10 +116,12 @@ export function Hackathon() {
 }
 
 const STAGE_POS = [
-  { x: "16.6%", y: "72%" },
-  { x: "50%", y: "28%" },
-  { x: "83.3%", y: "64%" },
+  { x: "16.6%", y: "44%" },
+  { x: "50%", y: "32%" },
+  { x: "83.3%", y: "38%" },
 ];
+const ENERGY_PATH =
+  "M-40,240 C60,240 140,222 199,220 C340,206 460,176 600,160 C740,150 880,176 1000,190 C1090,200 1170,196 1240,206";
 
 function Glyph({ i }: { i: number }) {
   // 01 blueprint cube · 02 assembling blocks · 03 stage spotlight
@@ -220,13 +221,13 @@ export function Rounds() {
         >
           <path
             id="energy"
-            d="M-40,420 C60,420 120,360 200,360 C340,360 460,140 600,140 C740,140 860,320 1000,320 C1080,320 1160,260 1240,220"
+            d={ENERGY_PATH}
             stroke="var(--silver)"
             strokeOpacity="0.2"
             strokeWidth="2"
           />
           <path
-            d="M-40,420 C60,420 120,360 200,360 C340,360 460,140 600,140 C740,140 860,320 1000,320 C1080,320 1160,260 1240,220"
+            d={ENERGY_PATH}
             pathLength={1}
             stroke="var(--electric-soft)"
             strokeWidth="3"
@@ -259,12 +260,7 @@ export function Rounds() {
                 <span className="absolute inset-0 rotate-45 border border-silver/40 bg-void transition-all duration-700 group-data-on:border-electric-soft group-data-on:bg-electric group-data-on:shadow-[0_0_40px_var(--electric)]" />
                 <span className="hud relative text-platinum">{r.n}</span>
               </span>
-              <div
-                className={cn(
-                  "transition-all duration-700 md:absolute md:w-72 md:text-center md:opacity-30 md:blur-[2px] md:group-data-on:opacity-100 md:group-data-on:blur-none",
-                  i === 1 ? "md:top-12" : "md:bottom-14",
-                )}
-              >
+              <div className="transition-all duration-700 md:absolute md:top-12 md:w-72 md:text-center md:opacity-30 md:blur-[2px] md:group-data-on:opacity-100 md:group-data-on:blur-none">
                 <span className="mx-auto block h-20 w-20 text-silver/50 transition-colors duration-700 group-data-on:text-electric-soft max-md:mx-0 max-md:mb-3 max-md:h-14 max-md:w-14">
                   <Glyph i={i} />
                 </span>

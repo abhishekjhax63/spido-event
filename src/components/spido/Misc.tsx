@@ -269,23 +269,33 @@ export function HallOfChampions({ heading = true }: { heading?: boolean }) {
           className="mx-auto h-px max-w-[960px] bg-linear-to-r from-transparent via-silver/50 to-transparent"
         />
 
-        {/* Table */}
+        {/* Table — hidden until the board has rows, so the standings never open on a clipped header. */}
         <div className="glass mt-14 rounded-[4px]">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-silver/20">
-                  {cols.map((c) => (
-                    <th key={c} scope="col" className="hud px-5 py-4 font-normal text-silver">
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.length === 0
-                  ? null
-                  : isHack
+          {rows.length === 0 ? (
+            <div className="px-5 py-16 text-center">
+              <p className="font-display text-metal text-4xl sm:text-6xl">
+                The arena awaits its champions
+              </p>
+              <p className="mt-3 text-silver">Results will be announced after the event.</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-silver/20">
+                    {cols.map((c) => (
+                      <th
+                        key={c}
+                        scope="col"
+                        className="hud px-5 py-4 font-normal whitespace-nowrap text-silver"
+                      >
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {isHack
                     ? (rows as HackathonRow[]).map((r, i) => (
                         <tr key={r.team} className="border-b border-silver/10 last:border-0">
                           <td className="font-display px-5 py-4 text-2xl text-electric-soft">
@@ -308,15 +318,8 @@ export function HallOfChampions({ heading = true }: { heading?: boolean }) {
                           <td className="px-5 py-4 text-platinum tabular-nums">{r.points}</td>
                         </tr>
                       ))}
-              </tbody>
-            </table>
-          </div>
-          {rows.length === 0 && (
-            <div className="px-5 py-16 text-center">
-              <p className="font-display text-metal text-4xl sm:text-6xl">
-                The arena awaits its champions
-              </p>
-              <p className="mt-3 text-silver">Results will be announced after the event.</p>
+                </tbody>
+              </table>
             </div>
           )}
         </div>

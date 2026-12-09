@@ -55,12 +55,13 @@ export function SceneTag({
   return (
     <p
       className={cn(
-        "hud rv-rise flex items-center gap-3",
+        "hud rv-rise flex flex-wrap items-center gap-x-3 gap-y-1",
         tone === "crimson" ? "text-crimson" : "text-electric-soft",
       )}
     >
-      <span className="inline-block h-px w-10 bg-current" />
-      Scene {n} <span className="text-silver">/ {label}</span>
+      <span className="inline-block h-px w-10 shrink-0 bg-current" />
+      <span className="whitespace-nowrap">Scene {n}</span>
+      <span className="text-silver">/ {label}</span>
     </p>
   );
 }

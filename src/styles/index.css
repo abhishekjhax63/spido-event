@@ -1,0 +1,1114 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SPIDO EVENT — global cinematic base
+   ============================================================ */
+
+:root {
+  --spido-absolute: #030407;
+  --spido-obsidian: #08090e;
+  --spido-crimson: #e50932;
+  --spido-crimson-deep: #850c25;
+  --spido-electric: #185adb;
+  --spido-titanium: #a7b1c2;
+  --spido-platinum: #f4f6fa;
+
+  --nav-h: 72px;
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--spido-absolute);
+  scroll-behavior: auto; /* lenis handles smooth scroll */
+}
+
+body {
+  margin: 0;
+  background: var(--spido-absolute);
+  color: var(--spido-platinum);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent horizontal overflow across all viewports (spec 26) */
+#root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+/* When the custom cursor is active, hide native pointer on capable desktops */
+body.spido-custom-cursor,
+body.spido-custom-cursor a,
+body.spido-custom-cursor button {
+  cursor: none;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* hold the page still during the loading sequence */
+html.sp-loading,
+html.sp-loading body {
+  overflow: hidden;
+}
+
+/* --------------------------- Typography --------------------------- */
+.font-display {
+  font-family: 'Chakra Petch', 'Rajdhani', system-ui, sans-serif;
+}
+
+.text-metal {
+  background: linear-gradient(
+    180deg,
+    #f4f6fa 0%,
+    #c7ced9 38%,
+    #8b93a3 52%,
+    #f4f6fa 62%,
+    #6f7686 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.9));
+}
+
+.text-crimson-metal {
+  background: linear-gradient(180deg, #ff3b5c 0%, #e50932 45%, #850c25 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Engraved primary headline used across chapters.
+   Brushed titanium + platinum sheen + crimson edge illumination. */
+.spido-wordmark {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.07) 0 1px,
+      rgba(0, 0, 0, 0.06) 1px 2px
+    ),
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #d5dbe4 28%,
+      #7f8797 49%,
+      #eef1f6 58%,
+      #8a92a1 72%,
+      #565d6c 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.18))
+    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 30px rgba(229, 9, 50, 0.28));
+}
+
+/* --------------------------- Materials --------------------------- */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 22, 30, 0.72),
+    rgba(8, 9, 14, 0.86)
+  );
+  border: 1px solid rgba(167, 177, 194, 0.14);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+.titanium-edge {
+  box-shadow:
+    inset 0 1px 0 rgba(244, 246, 250, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+
+.carbon-weave {
+  background-color: #0a0b10;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.022) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.022) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.022) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+}
+
+/* Film grain / vignette atmosphere */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* --------------------------- Utility --------------------------- */
+.section-shell {
+  position: relative;
+  width: 100%;
+  padding-inline: clamp(16px, 5vw, 96px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   BRAND — SPIDO / EVENT lockup
+   ============================================================ */
+.spido-lockup {
+  --wm-scale: 1;
+  --wm-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: var(--wm-align);
+  gap: 0.3em;
+  line-height: 1;
+  font-family: 'Chakra Petch', 'Rajdhani', system-ui, sans-serif;
+  font-size: calc(clamp(50px, 13.5vw, 210px) * var(--wm-scale));
+  text-align: var(--wm-align);
+  user-select: none;
+}
+
+.spido-lockup__core {
+  font-size: 1em;
+  display: block;
+  white-space: nowrap;
+}
+
+.spido-lockup__sub {
+  display: flex;
+  gap: 0.5em;
+  padding-left: 0.5em;
+  font-size: 0.152em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #a7b1c2;
+  text-transform: uppercase;
+}
+
+.spido-lockup--glow .spido-lockup__sub {
+  color: #c9d1de;
+  text-shadow: 0 0 18px rgba(229, 9, 50, 0.4);
+}
+
+.spido-lockup--glow .spido-lockup__sub-char {
+  display: inline-block;
+}
+
+.spido-lockup[data-compact='true'] {
+  gap: 0.22em;
+}
+
+/* ============================================================
+   EMBLEM animation
+   ============================================================ */
+.sp-emblem {
+  display: block;
+  overflow: visible;
+}
+.sp-emblem__legs path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+}
+.sp-emblem--live .sp-emblem__legs path {
+  animation: sp-leg-energy 3.2s linear infinite;
+}
+.sp-emblem--live .sp-emblem__eyes {
+  animation: sp-eye-pulse 1.8s ease-in-out infinite;
+}
+@keyframes sp-leg-energy {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -200;
+    opacity: 0.5;
+  }
+}
+@keyframes sp-eye-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   FIXED CINEMATIC LAYERS
+   ============================================================ */
+.sp-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sp-canvas-layer canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.sp-plate-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sp-web-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.sp-dom-layer {
+  position: relative;
+  z-index: 6;
+}
+
+/* atmospheric vignette + film grain for every cinematic section */
+.sp-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 120% 80% at 50% 45%,
+    transparent 30%,
+    rgba(3, 4, 7, 0.55) 78%,
+    rgba(3, 4, 7, 0.92) 100%
+  );
+}
+
+/* ============================================================
+   SECTION LABELS & HEADINGS
+   ============================================================ */
+.sp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #a7b1c2;
+}
+.sp-label::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e50932);
+}
+.sp-label[data-accent='electric']::before {
+  background: linear-gradient(90deg, transparent, #185adb);
+}
+
+.sp-display {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   TEXT REVEAL PRIMITIVES (driven by GSAP; CSS sets the start state)
+   ============================================================ */
+.sp-reveal-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.sp-masked-line {
+  display: block;
+  overflow: hidden;
+}
+.sp-masked-line > span {
+  display: block;
+  will-change: transform;
+}
+.sp-engraved {
+  color: rgba(244, 246, 250, 0.18);
+  transition: color 0.6s ease;
+}
+.sp-engraved.is-lit {
+  color: #f4f6fa;
+}
+
+/* light sweep across large headings */
+.sp-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.sp-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(244, 246, 250, 0.16),
+    transparent
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.sp-sweep.is-sweeping::after {
+  animation: sp-sweep 1.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes sp-sweep {
+  from {
+    left: -60%;
+  }
+  to {
+    left: 120%;
+  }
+}
+
+/* utility */
+.sp-clip-hide {
+  overflow: hidden;
+}
+
+/* ============================================================
+   NEXT-GEN BUTTON SYSTEM (spec 20)
+   Physical futuristic hardware: titanium bevel, layered metal,
+   smoked glass, animated energy border, spring press-down.
+   ============================================================ */
+.sp-btn {
+  --btn-h: 52px;
+  --btn-px: 30px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  gap: 0.6em;
+  height: var(--btn-h);
+  padding-inline: var(--btn-px);
+  border: 0;
+  border-radius: 2px;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #f4f6fa;
+  background: linear-gradient(180deg, #23262f 0%, #14161d 48%, #0a0b10 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 246, 250, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+    0 14px 30px -14px rgba(0, 0, 0, 0.95),
+    0 2px 0 rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1.2, 0.36, 1),
+    box-shadow 0.32s ease,
+    background 0.32s ease;
+  will-change: transform;
+}
+.sp-btn--sm {
+  --btn-h: 42px;
+  --btn-px: 20px;
+  font-size: 0.72rem;
+}
+.sp-btn--lg {
+  --btn-h: 60px;
+  --btn-px: 40px;
+  font-size: 0.9rem;
+}
+.sp-btn__label {
+  position: relative;
+  z-index: 3;
+  white-space: nowrap;
+}
+/* beveled titanium edge */
+.sp-btn__edge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(167, 177, 194, 0.32),
+    transparent 22%,
+    transparent 78%,
+    rgba(167, 177, 194, 0.14)
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+/* energy travelling border */
+.sp-btn__energy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0a0b10, #0a0b10) padding-box,
+    linear-gradient(120deg, rgba(229, 9, 50, 0.1), rgba(229, 9, 50, 0.9), rgba(24, 90, 219, 0.9), rgba(229, 9, 50, 0.1)) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: sp-btn-energy 3.4s linear infinite;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+/* smoked-glass sheen */
+.sp-btn__sheen {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 30%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(244, 246, 250, 0.22),
+    transparent
+  );
+  transform: skewX(-20deg);
+  opacity: 0;
+}
+.sp-btn:hover .sp-btn__sheen,
+.sp-btn:focus-visible .sp-btn__sheen {
+  animation: sp-btn-sheen 0.7s ease;
+}
+.sp-btn:hover,
+.sp-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 246, 250, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.9),
+    0 18px 40px -14px rgba(229, 9, 50, 0.35),
+    0 0 22px -6px rgba(229, 9, 50, 0.45);
+}
+.sp-btn:hover .sp-btn__energy,
+.sp-btn:focus-visible .sp-btn__energy {
+  opacity: 1;
+}
+.sp-btn:active {
+  transform: translate3d(0, 2px, 0);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.9),
+    0 4px 12px -6px rgba(0, 0, 0, 0.9);
+}
+.sp-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+/* variants */
+.sp-btn--primary {
+  background: linear-gradient(180deg, #3a0d18 0%, #8f0c26 46%, #4a0613 100%);
+  color: #fff5f7;
+}
+.sp-btn--primary .sp-btn__edge {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 120, 140, 0.5),
+    transparent 24%,
+    transparent 76%,
+    rgba(133, 12, 37, 0.6)
+  );
+}
+.sp-btn--secondary {
+  background: linear-gradient(180deg, #1b1e27 0%, #101219 48%, #08090e 100%);
+  color: #dfe5ee;
+}
+.sp-btn--ghost {
+  background: rgba(10, 11, 16, 0.4);
+  border: 1px solid rgba(167, 177, 194, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #c9d1de;
+}
+
+/* web pattern that briefly forms on the Register CTA */
+.sp-btn__web {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 8px, rgba(229, 9, 50, 0.5) 9px, transparent 10px),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(229, 9, 50, 0.35) 0deg 0.6deg,
+      transparent 0.6deg 30deg
+    );
+  background-size: 100% 100%, 100% 100%;
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 62%);
+  transition: opacity 0.32s ease;
+}
+.sp-btn:hover .sp-btn__web,
+.sp-btn:focus-visible .sp-btn__web {
+  opacity: 0.5;
+  animation: sp-btn-web-in 0.5s ease;
+}
+
+/* click energy pulse */
+.sp-btn.is-pulsing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(229, 9, 50, 0.55);
+  animation: sp-btn-pulse 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sp-btn-energy {
+  from {
+    background-position: 0 0, 0% 0;
+  }
+  to {
+    background-position: 0 0, -300% 0;
+  }
+}
+@keyframes sp-btn-sheen {
+  from {
+    left: -40%;
+    opacity: 1;
+  }
+  to {
+    left: 130%;
+    opacity: 0;
+  }
+}
+@keyframes sp-btn-web-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes sp-btn-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(229, 9, 50, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgba(229, 9, 50, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-btn__energy {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   CUSTOM CURSOR (spec 24) — desktop only
+   ============================================================ */
+.sp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.sp-cursor__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #f4f6fa;
+  box-shadow: 0 0 10px rgba(229, 9, 50, 0.8);
+}
+.sp-cursor__ring {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgba(167, 177, 194, 0.6);
+  border-radius: 50%;
+  transition:
+    width 0.24s ease,
+    height 0.24s ease,
+    margin 0.24s ease,
+    border-color 0.24s ease,
+    background 0.24s ease;
+}
+.sp-cursor.is-hot .sp-cursor__ring {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-color: rgba(229, 9, 50, 0.9);
+  background: radial-gradient(circle, rgba(229, 9, 50, 0.14), transparent 68%);
+}
+/* web-shaped outline near web interactions */
+.sp-cursor__web {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(244, 246, 250, 0.5) 0deg 0.5deg,
+      transparent 0.5deg 45deg
+    );
+  mask-image: radial-gradient(circle at 50% 50%, transparent 30%, #000 34%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 30%, #000 34%, transparent 62%);
+  transition: opacity 0.24s ease;
+}
+.sp-cursor.is-web .sp-cursor__web {
+  opacity: 0.9;
+}
+.sp-cursor.is-hidden {
+  opacity: 0;
+}
+
+/* ============================================================
+   FLOATING NAV (spec 21)
+   ============================================================ */
+.sp-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(1240px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 14px 10px 20px;
+  border-radius: 4px;
+  background: linear-gradient(140deg, rgba(18, 20, 27, 0.72), rgba(8, 9, 14, 0.86));
+  border: 1px solid rgba(167, 177, 194, 0.14);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 246, 250, 0.12),
+    0 22px 50px -26px rgba(0, 0, 0, 0.95);
+}
+.sp-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sp-nav__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.9;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.sp-nav__logo-main {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 1.28rem;
+  letter-spacing: 0.02em;
+}
+.sp-nav__logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.55em;
+  color: #a7b1c2;
+  padding-left: 2px;
+}
+.sp-nav__items {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sp-nav__item {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 10px 14px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a7b1c2;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.sp-nav__item:hover {
+  color: #f4f6fa;
+}
+.sp-nav__item[data-active='true'] {
+  color: #f4f6fa;
+}
+/* illuminated web-strand active indicator */
+.sp-nav__indicator {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e50932, transparent);
+  box-shadow: 0 0 8px rgba(229, 9, 50, 0.8);
+}
+.sp-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-nav__toggle {
+  display: none;
+}
+.sp-nav__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(167, 177, 194, 0.2);
+  background: rgba(10, 11, 16, 0.5);
+  border-radius: 3px;
+  cursor: pointer;
+  color: #f4f6fa;
+}
+
+@media (max-width: 900px) {
+  .sp-nav__items {
+    display: none;
+  }
+  .sp-nav__burger {
+    display: grid;
+    place-items: center;
+  }
+  .sp-nav__right {
+    gap: 6px;
+  }
+  /* the mobile menu already carries Register Now — drop the inline copy so
+     the bar never overflows at 320px (spec 26) */
+  .sp-nav__right .sp-btn {
+    display: none;
+  }
+}
+
+/* mobile menu — web-shaped reveal */
+.sp-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: radial-gradient(ellipse 120% 90% at 50% 0%, rgba(12, 13, 19, 0.96), rgba(3, 4, 7, 0.99));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+  visibility: hidden;
+  clip-path: circle(0% at calc(100% - 44px) 34px);
+  transition:
+    clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.62s;
+}
+.sp-menu.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  clip-path: circle(160% at calc(100% - 44px) 34px);
+  transition:
+    clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.sp-menu__item {
+  background: none;
+  border: 0;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(1.5rem, 8vw, 2.6rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #c9d1de;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+.sp-menu__item:hover {
+  color: #e50932;
+}
+
+/* ============================================================
+   SOUND toggle (spec 25) — off by default
+   ============================================================ */
+.sp-sound {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(167, 177, 194, 0.2);
+  background: rgba(10, 11, 16, 0.5);
+  border-radius: 3px;
+  color: #a7b1c2;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.sp-sound[data-on='true'] {
+  color: #e50932;
+  border-color: rgba(229, 9, 50, 0.5);
+}
+
+/* ============================================================
+   LOADER (spec 06)
+   ============================================================ */
+.sp-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  /* translucent vignette — the 3D spider assembly shows through the centre */
+  background: radial-gradient(
+    ellipse 80% 62% at 50% 46%,
+    rgba(6, 7, 12, 0.3) 0%,
+    rgba(4, 5, 10, 0.6) 56%,
+    rgba(3, 4, 7, 0.95) 100%
+  );
+}
+.sp-loader__bar {
+  width: min(340px, 62vw);
+  height: 2px;
+  background: rgba(167, 177, 194, 0.16);
+  overflow: hidden;
+}
+.sp-loader__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #850c25, #e50932, #ff6b83);
+  box-shadow: 0 0 14px rgba(229, 9, 50, 0.8);
+  transition: width 0.2s ease;
+}
+.sp-loader__meta {
+  display: flex;
+  justify-content: space-between;
+  width: min(340px, 62vw);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #6f7686;
+}
+.sp-loader__skip {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  background: none;
+  border: 1px solid rgba(167, 177, 194, 0.22);
+  color: #a7b1c2;
+  padding: 8px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* stage holds the enormous SPIDO / EVENT wordmark (spec 06) */
+.sp-loader__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  width: 100%;
+}
+.sp-loader__word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.sp-loader__word.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.sp-loader__word .spido-lockup {
+  font-size: calc(clamp(46px, 12vw, 190px) * 0.95);
+}
+
+/* web-shaped transition — a radial web that flies toward the camera */
+.sp-loader__web {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.4);
+  display: grid;
+  place-items: center;
+}
+.sp-loader__web path {
+  fill: none;
+  stroke: rgba(223, 230, 242, 0.65);
+  stroke-width: 0.28;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgba(229, 9, 50, 0.6));
+}
+.sp-loader__web.is-open {
+  animation: sp-web-reveal 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes sp-web-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  22% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-loader__web.is-open {
+    animation: none;
+  }
+  .sp-loader__word {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   NAV emblem (clickable easter-egg activation, spec 28)
+   ============================================================ */
+.sp-nav__emblem {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 3px;
+  transition: filter 0.3s ease;
+}
+.sp-nav__emblem:hover {
+  filter: drop-shadow(0 0 10px rgba(229, 9, 50, 0.7));
+}
+
+/* ============================================================
+   EASTER EGG — tiny mechanical spider (spec 28)
+   ============================================================ */
+.sp-egg-spider {
+  position: fixed;
+  left: 0;
+  bottom: 24px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7));
+  will-change: transform, opacity;
+}
+.sp-egg-spider.is-crawling {
+  animation: sp-spider-crawl 14s linear forwards;
+}
+.sp-egg-spider__legs path {
+  transform-origin: 60px 48px;
+}
+.sp-egg-spider.is-crawling .sp-egg-spider__legs path {
+  animation: sp-spider-step 0.36s steps(2, end) infinite;
+}
+@keyframes sp-spider-crawl {
+  0% {
+    transform: translateX(-90px) translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.9;
+  }
+  25% {
+    transform: translateX(28vw) translateY(-10px) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(56vw) translateY(2px) rotate(2deg);
+  }
+  75% {
+    transform: translateX(82vw) translateY(-8px) rotate(-2deg);
+  }
+  94% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(112vw) translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+}
+@keyframes sp-spider-step {
+  0% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-egg-spider,
+  .sp-egg-spider.is-crawling,
+  .sp-egg-spider.is-crawling .sp-egg-spider__legs path {
+    animation: none;
+    display: none;
+  }
+}
+

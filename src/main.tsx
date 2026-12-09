@@ -1,9 +1,14 @@
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './styles/index.css'
-import './styles/sections.css'
-import { initGsap } from './lib/gsap'
-import App from './App'
+import { RouterProvider } from '@tanstack/react-router'
 
-initGsap()
+import './styles.css'
+import { getRouter } from './router'
 
-createRoot(document.getElementById('root')!).render(<App />)
+const router = getRouter()
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+)

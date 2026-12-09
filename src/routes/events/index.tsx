@@ -20,7 +20,7 @@ function Group({ id, universe, title }: { id: string; universe: Universe; title:
           {red ? "Day 01" : "Day 02"}
         </p>
         <h2 className="font-display rv-rise mt-3 text-7xl sm:text-8xl">{title}</h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-2">
+        <ul className="mt-10 grid gap-8 lg:grid-cols-2">
           {EVENTS.filter((e) => e.universe === universe).map((e, i) => (
             <li key={e.slug} className="rv-wipe" style={{ "--i": i * 2 } as CSSProperties}>
               <Link
@@ -36,9 +36,9 @@ function Group({ id, universe, title }: { id: string; universe: Universe; title:
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
                 <span className="absolute inset-0 bg-linear-to-t from-void via-void/40 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 sm:p-10">
-                  <span>
-                    <span className="font-display block text-5xl text-platinum sm:text-7xl">
+                <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 p-7 sm:p-10">
+                  <span className="min-w-0">
+                    <span className="font-display block text-4xl text-platinum sm:text-5xl xl:text-6xl">
                       {e.shortName}
                     </span>
                     <span className="mt-2 block text-sm text-silver">{e.summary}</span>

@@ -60,7 +60,7 @@ export function PageHero({
       )}
       <div className="absolute inset-0 bg-linear-to-b from-void/60 via-void/40 to-void" />
       <Web className="absolute top-0 right-0 h-[40vmin] w-[40vmin] -scale-x-100 opacity-25" />
-      <Reveal className="relative mx-auto max-w-[1500px]">
+      <Reveal className="relative mx-auto max-w-[1320px]">
         <p
           className={cn(
             "hud rv-rise flex items-center gap-3",
@@ -483,7 +483,7 @@ export function Partners({ heading = true }: { heading?: boolean }) {
       id="partners"
       className="relative scroll-mt-24 overflow-hidden px-5 py-24 sm:px-10 lg:py-32"
     >
-      <Reveal className="mx-auto max-w-[1500px]">
+      <Reveal className="mx-auto max-w-[1320px]">
         {heading && (
           <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="font-display text-7xl sm:text-8xl xl:text-9xl">
@@ -498,65 +498,34 @@ export function Partners({ heading = true }: { heading?: boolean }) {
             </p>
           </div>
         )}
-        <div className="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-12">
+        {/* Compact horizontal showcase — consistent cell sizing, subtle glass and metal. */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {PARTNERS.map((p, i) => {
             const blue = p.universe === "innovation";
-            const primary = i < 2;
             return (
-              <div
-                key={p.name}
-                className={cn(
-                  "rv-rise relative",
-                  primary
-                    ? "lg:col-span-6"
-                    : i === 2
-                      ? "lg:col-span-5 lg:col-start-2"
-                      : "lg:col-span-5",
-                )}
-                style={{ "--i": i * 2 } as CSSProperties}
-              >
-                {/* Illuminated display: glass pane on a lit metal plinth */}
-                <div
-                  className={cn(
-                    "glass relative grid place-items-center overflow-hidden rounded-[4px]",
-                    primary ? "h-56 sm:h-72" : "h-44 sm:h-52",
-                  )}
-                >
+              <div key={p.name} className="rv-rise" style={{ "--i": i } as CSSProperties}>
+                <div className="glass relative flex h-24 items-center justify-center overflow-hidden rounded-[6px] px-4 sm:h-28">
                   <span
+                    aria-hidden
                     className={cn(
                       "absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t to-transparent",
-                      blue ? "from-electric/45" : "from-crimson/40",
+                      blue ? "from-electric/22" : "from-crimson/22",
                     )}
                   />
-                  <span className="absolute -top-1/2 -left-1/4 h-[200%] w-1/3 rotate-[20deg] bg-linear-to-r from-transparent via-platinum/10 to-transparent" />
-                  <p
-                    className={cn(
-                      "font-display text-metal relative px-4 text-center italic",
-                      primary ? "text-6xl sm:text-8xl" : "text-5xl sm:text-7xl",
-                    )}
-                  >
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-platinum/25 to-transparent" />
+                  <span className="font-display text-metal relative text-center text-2xl leading-tight italic sm:text-[1.7rem]">
                     {p.name}
-                  </p>
+                  </span>
                 </div>
-                <div
-                  className={cn(
-                    "mx-auto h-3 w-[92%] bg-linear-to-b from-silver to-obsidian [clip-path:polygon(0_0,100%_0,97%_100%,3%_100%)]",
-                  )}
-                />
-                <div
-                  className={cn(
-                    "mx-auto h-8 w-[70%] blur-xl",
-                    blue ? "bg-electric/50" : "bg-crimson/50",
-                  )}
-                />
-                <div className="hud -mt-2 flex justify-between gap-4 text-silver">
-                  <span className={blue ? "text-electric-soft" : "text-crimson"}>{p.focus}</span>
-                  <span className="text-right">Proposed · subject to approval</span>
-                </div>
+                <p className="hud mt-2.5 text-center text-[0.7rem] text-silver">{p.focus}</p>
               </div>
             );
           })}
         </div>
+        <p className="mt-8 text-center text-xs text-muted-foreground">
+          All partnerships are proposed · subject to approval. Official logos will appear once each
+          partnership is confirmed.
+        </p>
         <div className="rv-rise mt-16 flex flex-col items-start gap-5 border-t border-silver/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-4xl text-platinum sm:text-5xl">
             Put your brand in the multiverse.

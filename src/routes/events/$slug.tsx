@@ -41,14 +41,24 @@ export const Route = createFileRoute("/events/$slug")({
 });
 
 /** A titled block of detail; renders an "Announcing Soon" line when the data isn't confirmed. */
-function Detail({ title, children }: { title: string; children: ReactNode }) {
+function Detail({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <div className="rv-rise border-t border-silver/15 py-8">
+    <div id={id} className="rv-rise scroll-mt-28 border-t border-silver/15 py-8">
       <h3 className="hud text-silver">{title}</h3>
       <div className="mt-4">{children}</div>
     </div>
   );
 }
+
+/** Compact on-page anchor navigation for the long detail layout. */
+const ANCHORS = [
+  { id: "overview", label: "Overview" },
+  { id: "format", label: "Format" },
+  { id: "rules", label: "Rules" },
+  { id: "facilities", label: "Facilities" },
+  { id: "rewards", label: "Rewards" },
+  { id: "faq", label: "FAQs" },
+];
 
 function Bullets({ items, tone, pending }: { items: string[]; tone: string; pending?: string }) {
   if (!items.length) {
@@ -88,10 +98,25 @@ function EventPage() {
         <p className="mt-2">{e.summary}</p>
       </PageHero>
 
+      <nav
+        aria-label="On this page"
+        className="mx-auto flex max-w-[1320px] gap-2 overflow-x-auto px-5 pt-10 pb-1 sm:px-10 [scrollbar-width:none]"
+      >
+        {ANCHORS.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className="hud shrink-0 rounded-full border border-silver/20 px-4 py-2 text-silver transition-colors hover:border-silver/45 hover:text-platinum"
+          >
+            {s.label}
+          </a>
+        ))}
+      </nav>
+
       <section className="px-5 pb-28 sm:px-10 lg:pb-20">
-        <Reveal className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12">
+        <Reveal className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Detail title={e.slug === "ai-masterclass" ? "Session overview" : "What to expect"}>
+            <Detail id="overview" title={e.slug === "ai-masterclass" ? "Session overview" : "What to expect"}>
               <ol>
                 {e.facts.map((f, i) => (
                   <li
@@ -106,11 +131,11 @@ function EventPage() {
               </ol>
             </Detail>
 
-            <Detail title="Format">
+            <Detail id="format" title="Format">
               <Bullets items={detail.format} tone={accentBg} />
             </Detail>
 
-            <Detail title="Rules">
+            <Detail id="rules" title="Rules">
               <Bullets
                 items={detail.rules}
                 tone={accentBg}
@@ -118,7 +143,7 @@ function EventPage() {
               />
             </Detail>
 
-            <Detail title="Facilities">
+            <Detail id="facilities" title="Facilities">
               <Bullets
                 items={detail.facilities}
                 tone={accentBg}
@@ -126,11 +151,11 @@ function EventPage() {
               />
             </Detail>
 
-            <Detail title="Prize & rewards">
+            <Detail id="rewards" title="Prize & rewards">
               <p className="text-platinum">{detail.prize ?? "Announcing Soon."}</p>
             </Detail>
 
-            <div className="rv-rise border-t border-silver/15 py-8">
+            <div id="faq" className="rv-rise scroll-mt-28 border-t border-silver/15 py-8">
               <h3 className="hud text-silver">Questions</h3>
               <Accordion type="single" collapsible className="mt-4">
                 {FAQ.map((f, i) => (
@@ -208,7 +233,7 @@ function EventPage() {
       {e.slug === "hackathon" && <Rounds />}
 
       <nav aria-label="Other events" className="border-t border-silver/15 px-5 py-14 sm:px-10">
-        <div className="mx-auto flex max-w-[1500px] flex-wrap gap-x-10 gap-y-4">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap gap-x-10 gap-y-4">
           <span className="hud w-full text-silver">More experiences</span>
           {EVENTS.filter((o) => o.slug !== e.slug).map((o) => (
             <Link

@@ -8,7 +8,7 @@ import { EVENTS, PARTNERS } from "@/data/events";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-silver/10 bg-void">
-      <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pt-28 pb-16 text-center">
+      <Reveal className="relative mx-auto flex max-w-[1320px] flex-col items-center px-6 pt-28 pb-16 text-center">
         <Web
           variant="full"
           draw
@@ -28,7 +28,7 @@ export function Footer() {
         </Button3D>
       </Reveal>
 
-      <div className="relative mx-auto grid max-w-6xl gap-10 border-t border-silver/10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto grid max-w-[1320px] gap-10 border-t border-silver/10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Wordmark className="text-4xl" />
           <p className="mt-4 max-w-[26ch] text-sm text-muted-foreground">
@@ -70,7 +70,7 @@ export function Footer() {
           </span>
         </FooterCol>
       </div>
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-3 border-t border-silver/10 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative mx-auto flex max-w-[1320px] flex-col gap-3 border-t border-silver/10 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span>SPIDO · Amity University Patna · Dates announcing soon</span>
         <span className="flex gap-5">
           <Link to="/policies" hash="terms" className="hover:text-platinum">

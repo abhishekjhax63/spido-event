@@ -28,7 +28,7 @@ function Wordmark({ sub }: { sub?: boolean }) {
         <span className="mt-[0.02em] overflow-hidden pb-[0.02em]">
           <span
             data-letter
-            className="block font-mono text-[0.09em] font-normal tracking-[0.62em] pl-[0.62em] text-platinum"
+            className="block font-mono text-[0.115em] font-normal tracking-[0.6em] pl-[0.6em] text-platinum"
             style={{ WebkitTextStrokeWidth: 0 }}
           >
             EVENT
@@ -164,14 +164,12 @@ export function Hero({ play }: { play: boolean }) {
               />
               <div
                 data-turn
-                className="pointer-events-auto aspect-[3/4] h-[78%] max-h-[680px]"
-                style={{ height: "min(78%, 680px)" }}
+                className="pointer-events-auto aspect-[41/70] h-[56svh] max-h-[620px] min-h-[300px]"
               >
                 <CinematicCharacter
-                  base={MEDIA.revealMask}
-                  reveal={MEDIA.revealFace}
-                  alt="The SPIDO hero — a masked figure whose true face is revealed as the cursor moves"
-                  className="h-[68svh] max-h-[660px] w-auto"
+                  src={MEDIA.heroFigure}
+                  alt="A masked hero whose true colours are revealed as the cursor moves"
+                  className="h-full w-full"
                 />
               </div>
               <span
@@ -218,17 +216,17 @@ export function Hero({ play }: { play: boolean }) {
       <div
         data-redwash
         aria-hidden
-        className="absolute inset-0 bg-linear-to-tr from-void via-blood/50 to-crimson/30 opacity-0 mix-blend-screen"
+        className="pointer-events-none absolute inset-0 bg-linear-to-tr from-void via-blood/50 to-crimson/30 opacity-0 mix-blend-screen"
       />
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-t from-void via-void/85 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-t from-void via-void/85 to-transparent"
       />
 
       {/* Copy */}
       <div
         data-ui
-        className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-col gap-6 px-5 pb-8 sm:px-10 sm:pb-12 lg:flex-row lg:items-end lg:justify-between"
+        className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-5 pb-8 sm:px-10 sm:pb-12 lg:flex-row lg:items-end lg:justify-between"
       >
         <div>
           <p data-in className="hud flex items-center gap-3 text-crimson">
@@ -245,7 +243,7 @@ export function Hero({ play }: { play: boolean }) {
               <Link to="/register">Register Now</Link>
             </Button3D>
             <Button3D asChild variant="steel" size="lg">
-              <Link to="/" hash="universe">
+              <Link to="/" hash="experiences">
                 Explore Events
               </Link>
             </Button3D>
@@ -256,9 +254,9 @@ export function Hero({ play }: { play: boolean }) {
           className="hud hidden grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-silver sm:grid lg:text-right"
         >
           <dt className="text-crimson lg:order-2">01</dt>
-          <dd className="text-platinum lg:order-1">Two Days. Four Experiences.</dd>
+          <dd className="text-platinum lg:order-1">Amity University Patna</dd>
           <dt className="text-crimson lg:order-4">02</dt>
-          <dd className="lg:order-3">Amity University Patna</dd>
+          <dd className="lg:order-3">Two-Day Technology Festival</dd>
           <dt className="text-crimson lg:order-6">03</dt>
           <dd className="lg:order-5">Dates Announcing Soon</dd>
         </dl>

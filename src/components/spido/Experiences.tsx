@@ -1,16 +1,31 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedWebPath, CinematicSectionTransition, InteractiveEventPoster } from "./Cinematic";
 import { Button3D } from "./Button3D";
 import { Reveal } from "./Reveal";
-import { GAMING_FACILITIES, GAMING_REWARDS, EVENTS, type SpidoEvent } from "@/data/events";
+import {
+  GAMING_FACILITIES,
+  GAMING_REWARDS,
+  EVENTS,
+  type EventSlug,
+  type SpidoEvent,
+} from "@/data/events";
 import { EVENT_IMAGE } from "@/data/media";
 import { formatInr } from "@/lib/registration";
 import { cn } from "@/lib/utils";
 
 const GAMING = EVENTS.filter((e) => e.universe === "gaming");
 const INNOVATION = EVENTS.filter((e) => e.universe === "innovation");
+
+/** Category navigation for the events section. */
+const CATEGORIES = [
+  { id: "all", label: "All Events" },
+  { id: "gaming", label: "Gaming" },
+  { id: "hackathon", label: "Hackathon" },
+  { id: "ai-masterclass", label: "AI Masterclass" },
+] as const;
+type FilterId = (typeof CATEGORIES)[number]["id"];
 
 type Tone = "crimson" | "electric";
 
@@ -222,8 +237,71 @@ function InnovationGroup() {
   );
 }
 
-/** Scene — the events overview: two days, four experiences. */
+/** Compact category filter. Functional, with an animated layout transition on change. */
+function FilterBar({ value, onChange }: { value: FilterId; onChange: (id: FilterId) => void }) {
+  return (
+    <div
+      role="tablist"
+      aria-label="Filter events by category"
+      className="glass inline-flex flex-wrap gap-1 rounded-full p-1"
+    >
+      {CATEGORIES.map((c) => {
+        const active = value === c.id;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(c.id)}
+            className={cn(
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+              active
+                ? "bg-crimson text-platinum shadow-[0_6px_18px_-8px_var(--crimson)]"
+                : "text-silver hover:text-platinum",
+            )}
+          >
+            {c.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A single filtered category: day header plus its matching cards. */
+function FilteredGroup({
+  ids,
+  day,
+  title,
+  tone,
+}: {
+  ids: EventSlug[];
+  day: string;
+  title: string;
+  tone: Tone;
+}) {
+  const list = EVENTS.filter((e) => ids.includes(e.slug));
+  return (
+    <div className="scroll-mt-28">
+      <GroupHeader day={day} title={title} tone={tone} />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
+        {list.map((e, i) => (
+          <div
+            key={e.slug}
+            className={cn(list.length === 1 ? "lg:col-span-8 lg:col-start-3" : "lg:col-span-6")}
+          >
+            <Showcase event={e} tone={tone} i={i} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Scene — the events overview: two days, four experiences, filterable by category. */
 export function Experiences({ heading = true }: { heading?: boolean }) {
+  const [filter, setFilter] = useState<FilterId>("all");
   return (
     <section id="experiences" className="relative scroll-mt-28 px-5 py-24 sm:px-10 lg:py-32">
       <div
@@ -231,7 +309,7 @@ export function Experiences({ heading = true }: { heading?: boolean }) {
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-silver/25 to-transparent"
       />
       {heading && (
-        <Reveal className="mx-auto max-w-[1500px]">
+        <Reveal className="mx-auto max-w-[1320px]">
           <p className="hud rv-rise flex items-center gap-3 text-crimson">
             <span className="h-px w-10 bg-current" /> The Experiences
           </p>
@@ -245,16 +323,43 @@ export function Experiences({ heading = true }: { heading?: boolean }) {
               </span>
             </h2>
             <p className="rv-rise max-w-xs text-lg text-silver">
-              Two Days. Four Experiences.
+              Two days. Four experiences.
             </p>
           </div>
         </Reveal>
       )}
 
-      <div className="mx-auto mt-16 max-w-[1500px] lg:mt-24">
-        <GamingGroup />
-        <CinematicSectionTransition tone="crimson" label="Enter the lab" />
-        <InnovationGroup />
+      <div className="mx-auto mt-10 flex max-w-[1320px] items-center gap-4 lg:mt-14">
+        <FilterBar value={filter} onChange={setFilter} />
+      </div>
+
+      <div
+        key={filter}
+        className="mx-auto mt-12 max-w-[1320px] animate-[step-in_0.5s_var(--ease-cine)_both] lg:mt-16"
+      >
+        {filter === "all" ? (
+          <>
+            <GamingGroup />
+            <CinematicSectionTransition tone="crimson" label="Enter the lab" />
+            <InnovationGroup />
+          </>
+        ) : filter === "gaming" ? (
+          <GamingGroup />
+        ) : filter === "hackathon" ? (
+          <FilteredGroup
+            ids={["hackathon"]}
+            day="Day 02 — Innovation & AI"
+            title="E-Commerce Hackathon"
+            tone="electric"
+          />
+        ) : (
+          <FilteredGroup
+            ids={["ai-masterclass"]}
+            day="Day 02 — Innovation & AI"
+            title="AI Masterclass"
+            tone="electric"
+          />
+        )}
       </div>
     </section>
   );

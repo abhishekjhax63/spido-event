@@ -30,7 +30,7 @@ export function Hackathon() {
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(70%_50%_at_75%_30%,color-mix(in_oklab,var(--electric)_28%,transparent),transparent)]"
       />
-      <Reveal className="relative mx-auto max-w-[1500px]">
+      <Reveal className="relative mx-auto max-w-[1320px]">
         <SceneTag n="03" label="Day 02 — E-Commerce Hackathon" tone="electric" />
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-12">
           <h2 className="font-display text-[17vw] sm:text-8xl lg:col-span-7 xl:text-[9.5rem]">
@@ -212,7 +212,7 @@ export function Rounds() {
   });
   return (
     <section className="relative overflow-hidden px-5 pb-24 sm:px-10 lg:pb-36">
-      <Reveal className="mx-auto max-w-[1500px]">
+      <Reveal className="mx-auto max-w-[1320px]">
         <p className="hud rv-rise text-electric-soft">Three rounds · one pathway</p>
         <h2 className="font-display mt-4 text-6xl sm:text-8xl">
           <Line>
@@ -222,7 +222,7 @@ export function Rounds() {
       </Reveal>
       <div
         ref={ref}
-        className="relative mx-auto mt-14 max-w-[1500px] md:h-[620px]"
+        className="relative mx-auto mt-14 max-w-[1320px] md:h-[620px]"
         style={{ "--p": 0 } as CSSProperties}
       >
         {/* Desktop web strand: a thin silk line that wires the three rounds together */}
@@ -331,7 +331,7 @@ export function AiMasterclass() {
         className="absolute top-1/2 left-1/2 h-[80vmin] w-[80vmin] -translate-1/2 rounded-full bg-electric/20 blur-[150px]"
       />
       <Dust tone="electric" />
-      <div className="relative mx-auto max-w-[1500px]">
+      <div className="relative mx-auto max-w-[1320px]">
         <Reveal>
           <SceneTag n="04" label="Day 02 — AI Masterclass" tone="electric" />
           <h2 className="font-display mt-6 text-[16vw] sm:text-8xl xl:text-[10rem]">

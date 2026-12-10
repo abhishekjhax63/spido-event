@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
@@ -13,6 +13,46 @@ const LINKS = [
   { to: "/partners", label: "Partners" },
   { to: "/leaderboard", label: "Leaderboard" },
 ] as const;
+
+/** Minimal web-strand scroll progress, drawn along the base of the navigation. */
+function ScrollProgress() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+      el.style.transform = `scaleX(${p.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-x-2 bottom-0 h-[2px] overflow-hidden"
+    >
+      <span
+        ref={ref}
+        className="block h-full origin-left bg-linear-to-r from-crimson via-crimson to-electric shadow-[0_0_10px_var(--crimson)]"
+        style={{ transform: "scaleX(0)" }}
+      />
+    </span>
+  );
+}
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -34,7 +74,7 @@ export function Nav() {
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
         <nav
           aria-label="Main"
-          className="glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-[5px] pr-2 pl-3 sm:h-16 sm:pr-3 sm:pl-5"
+          className="glass mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-4 rounded-[5px] pr-2 pl-3 sm:h-16 sm:pr-3 sm:pl-5"
         >
           <Link to="/" aria-label="SPIDO home" className="shrink-0">
             <Logo />
@@ -67,6 +107,7 @@ export function Nav() {
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
+          <ScrollProgress />
         </nav>
       </header>
 

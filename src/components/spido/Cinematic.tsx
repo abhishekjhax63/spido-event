@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
  * automatic preview the first time the stage scrolls into view. Reduced-motion
  * users get the static base frame.
  * ------------------------------------------------------------------------- */
-interface CursorRevealImageProps {
-  base: string;
-  reveal: string;
+interface CursorRevealHeroProps {
+  /** The single source frame. The dark base is derived from it with a CSS filter. */
+  src: string;
   alt: string;
   /** Resting reveal radius in px (desktop). */
   radius?: number;
@@ -31,18 +31,24 @@ interface CursorRevealImageProps {
   children?: ReactNode;
 }
 
-export function CursorRevealImage({
-  base,
-  reveal,
+/** Feathered spotlight. Same mask on the reveal layer and its illumination. */
+const SPOTLIGHT_MASK =
+  "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 68%, rgba(0,0,0,0.45) 84%, transparent 100%)";
+/** Controlled crimson + cyan illumination that rises with the spotlight. */
+const SPOTLIGHT_LIGHT =
+  "radial-gradient(circle var(--r) at var(--mx,50%) var(--my,40%), color-mix(in oklab, var(--crimson) 48%, transparent) 0%, color-mix(in oklab, var(--electric) 26%, transparent) 46%, transparent 76%)";
+
+export function CursorRevealHero({
+  src,
   alt,
-  radius = 132,
-  activeRadius = 178,
-  depth = 12,
+  radius = 168,
+  activeRadius = 236,
+  depth = 14,
   className,
   imgClassName,
   zoom = true,
   children,
-}: CursorRevealImageProps) {
+}: CursorRevealHeroProps) {
   const stage = useRef<HTMLDivElement>(null);
   const revealLayer = useRef<HTMLDivElement>(null);
   const lightLayer = useRef<HTMLDivElement>(null);
@@ -220,40 +226,38 @@ export function CursorRevealImage({
       )}
       data-cursor-reveal
     >
-      {/* Layer 01 — the mask */}
+      {/* Layer 01 — the dark, desaturated base. Derived from the *same* frame as the
+          reveal so the two layers can never drift out of alignment. */}
       <img
-        src={base}
+        src={src}
         alt={alt}
-        width={960}
-        height={1280}
+        width={820}
+        height={1400}
         draggable={false}
         className={cn(
-          "absolute inset-0 h-full w-full object-cover object-[50%_18%] select-none",
+          "pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_16%] select-none",
+          "[filter:brightness(0.30)_saturate(0.14)_contrast(1.08)]",
           zoom && "motion-safe:animate-[cine-zoom_26s_ease-in-out_infinite_alternate]",
           imgClassName,
         )}
       />
-      {/* Layer 02 — the face beneath, revealed through the feathered spotlight */}
+      {/* Layer 02 — the original full-colour frame, revealed through the feathered
+          spotlight that follows the pointer. */}
       <div
         ref={revealLayer}
         aria-hidden
-        className="absolute inset-0 [--mx:50%] [--my:40%] [--r:0px]"
-        style={{
-          maskImage:
-            "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 58%, rgba(0,0,0,0.55) 76%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 58%, rgba(0,0,0,0.55) 76%, transparent 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 [--mx:50%] [--my:40%] [--r:0px]"
+        style={{ maskImage: SPOTLIGHT_MASK, WebkitMaskImage: SPOTLIGHT_MASK }}
       >
         <img
-          src={reveal}
+          src={src}
           alt=""
-          width={735}
-          height={980}
+          width={820}
+          height={1400}
           draggable={false}
           className={cn(
-            "absolute inset-0 h-full w-full object-cover object-[50%_18%] select-none",
-            "[filter:brightness(1.14)_contrast(1.04)_saturate(1.05)]",
+            "pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_16%] select-none",
+            "[filter:saturate(1.42)_contrast(1.1)_brightness(1.34)]",
             zoom && "motion-safe:animate-[cine-zoom_26s_ease-in-out_infinite_alternate]",
             imgClassName,
           )}
@@ -264,10 +268,7 @@ export function CursorRevealImage({
         ref={lightLayer}
         aria-hidden
         className="pointer-events-none absolute inset-0 mix-blend-screen [--r:0px]"
-        style={{
-          background:
-            "radial-gradient(circle var(--r) at var(--mx,50%) var(--my,40%), color-mix(in oklab, var(--crimson) 34%, transparent) 0%, transparent 68%)",
-        }}
+        style={{ background: SPOTLIGHT_LIGHT }}
       />
       {/* Cinematic falloff so the stage melts into the black frame */}
       <div
@@ -292,20 +293,17 @@ export function CursorRevealImage({
 
 /** The hero character: the reveal stage, framed and vignetted so it sits in black. */
 export function CinematicCharacter({
-  base,
-  reveal,
+  src,
   alt,
   className,
 }: {
-  base: string;
-  reveal: string;
+  src: string;
   alt: string;
   className?: string;
 }) {
   return (
-    <CursorRevealImage
-      base={base}
-      reveal={reveal}
+    <CursorRevealHero
+      src={src}
       alt={alt}
       className={cn("drop-shadow-[0_40px_60px_var(--void)]", className)}
     />

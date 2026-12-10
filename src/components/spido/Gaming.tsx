@@ -24,7 +24,7 @@ export function Gaming() {
         <div className="absolute inset-0 bg-linear-to-t from-void via-transparent to-void/70" />
         <Dust tone="crimson" />
         <Web className="absolute top-0 right-0 h-[46vmin] w-[46vmin] -scale-x-100 opacity-20" />
-        <Reveal className="relative mx-auto w-full max-w-[1560px]">
+        <Reveal className="relative mx-auto w-full max-w-[1320px]">
           <p className="hud rv-rise flex flex-wrap items-center gap-x-3 gap-y-1 text-crimson">
             <span className="inline-block h-px w-8 shrink-0 bg-current" />
             <span className="whitespace-nowrap">Scene 02</span>
@@ -57,7 +57,7 @@ export function StateChampionship() {
         aria-hidden
         className="absolute top-1/3 left-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 rounded-full bg-crimson/15 blur-[140px]"
       />
-      <Reveal className="relative mx-auto grid max-w-[1560px] items-center gap-6 lg:grid-cols-2">
+      <Reveal className="relative mx-auto grid max-w-[1320px] items-center gap-6 lg:grid-cols-2">
         <div className="relative order-2 lg:order-1">
           <Trophy3D className="mx-auto h-[56svh] min-h-[380px] w-full max-w-[640px]" />
           <span

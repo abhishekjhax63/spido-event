@@ -43,7 +43,7 @@ export const EVENTS: SpidoEvent[] = [
     headline: "Drop in. Burn bright.",
     summary: "Squad battle royale, played offline on campus.",
     facts: GAMING_FACTS,
-    cta: "Register Your Squad",
+    cta: "Register Squad",
     partner: { name: "Fragnado eSports", role: "Proposed gaming partner · subject to approval" },
   },
   {
@@ -58,7 +58,7 @@ export const EVENTS: SpidoEvent[] = [
     headline: "Hold the zone.",
     summary: "Four-player tactical battleground, played offline on campus.",
     facts: GAMING_FACTS,
-    cta: "Register Your Squad",
+    cta: "Register Squad",
     partner: { name: "Fragnado eSports", role: "Proposed gaming partner · subject to approval" },
   },
   {
@@ -84,7 +84,7 @@ export const EVENTS: SpidoEvent[] = [
       "Winner prizes and goodies",
       "Networking and marketing opportunities",
     ],
-    cta: "Register Your Interest",
+    cta: "Register Now",
     partner: { name: "Buyhatke", role: "Proposed hackathon partner · subject to approval" },
   },
   {
@@ -106,7 +106,7 @@ export const EVENTS: SpidoEvent[] = [
       "Practical AI tools",
       "Career and innovation opportunities",
     ],
-    cta: "Register Your Interest",
+    cta: "Join Masterclass",
     partner: {
       name: "Fireblaze · AWS",
       role: "Proposed learning and technology partners · subject to approval",

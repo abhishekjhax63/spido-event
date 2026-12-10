@@ -18,12 +18,11 @@ export const MEDIA = {
   /** Cut-out of the SPIDO figure mid-swing, transparent, for scene transitions. */
   swing: `${IMG}/swing.webp`,
   /**
-   * Hero identity pair for the cursor face reveal: the masked figure is the base
-   * layer, the unmasked face is revealed through the spotlight mask. Both are
-   * cropped to identical framing so the two layers stay pixel-aligned.
+   * Hero figure for the cursor reveal. One source image drives both layers so the
+   * dark base and the colourful reveal stay pixel-aligned: the base is the same
+   * frame passed through a desaturating CSS filter, the reveal is the original.
    */
-  revealMask: `${IMG}/reveal-mask.jpg`,
-  revealFace: `${IMG}/reveal-face.jpg`,
+  heroFigure: `${IMG}/hero-figure.jpg`,
 };
 
 export const EVENT_IMAGE: Record<EventSlug, string> = {

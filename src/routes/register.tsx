@@ -26,7 +26,7 @@ function Register() {
       />
       <div className="absolute inset-0 bg-linear-to-b from-void/70 via-void/60 to-void" />
       <Web className="absolute top-0 left-0 h-[50vmin] w-[50vmin] opacity-25" />
-      <div className="relative mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-12">
+      <div className="relative mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-12">
         <Reveal className="lg:sticky lg:top-40 lg:col-span-5 lg:self-start">
           <p
             className={`hud rv-rise flex items-center gap-3 ${blue ? "text-electric-soft" : "text-crimson"}`}

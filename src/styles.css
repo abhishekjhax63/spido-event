@@ -223,21 +223,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  min-height: 3rem;
-  padding: 0.8rem 1.6rem;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.62rem 1.25rem;
   overflow: hidden;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
   color: var(--platinum);
-  text-shadow: 0 1px 0 color-mix(in oklab, var(--void) 70%, transparent);
-  border-radius: 4px;
+  text-shadow: 0 1px 1px color-mix(in oklab, var(--void) 55%, transparent);
+  border-radius: 9px;
   background: linear-gradient(
     180deg,
     color-mix(in oklab, var(--btn) 78%, var(--platinum)) 0%,
@@ -245,17 +244,17 @@
     var(--btn-deep) 100%
   );
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--platinum) 55%, transparent),
-    inset 0 -3px 0 color-mix(in oklab, var(--void) 40%, transparent),
-    inset 0 0 0 1px color-mix(in oklab, var(--btn) 70%, var(--platinum)),
-    0 6px 0 var(--btn-edge),
-    0 7px 0 1px color-mix(in oklab, var(--void) 85%, transparent),
-    0 20px 34px -10px var(--btn-glow);
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 45%, transparent),
+    inset 0 -2px 0 color-mix(in oklab, var(--void) 35%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--btn) 60%, var(--platinum)),
+    0 2px 0 var(--btn-edge),
+    0 3px 1px color-mix(in oklab, var(--void) 80%, transparent),
+    0 12px 20px -14px var(--btn-glow);
   transform: translate3d(var(--mx), var(--my), 0);
   transition:
-    transform 0.22s var(--ease-cine),
-    box-shadow 0.22s var(--ease-cine),
-    filter 0.22s;
+    transform 0.2s var(--ease-cine),
+    box-shadow 0.2s var(--ease-cine),
+    filter 0.2s;
 }
 .btn3d::before {
   content: "";
@@ -277,14 +276,14 @@
   transform: translateX(-180%) skewX(-18deg);
 }
 .btn3d:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--platinum) 65%, transparent),
-    inset 0 -3px 0 color-mix(in oklab, var(--void) 40%, transparent),
-    inset 0 0 0 1px color-mix(in oklab, var(--btn) 60%, var(--platinum)),
-    0 7px 0 var(--btn-edge),
-    0 8px 0 1px color-mix(in oklab, var(--void) 85%, transparent),
-    0 26px 44px -8px var(--btn-glow);
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 55%, transparent),
+    inset 0 -2px 0 color-mix(in oklab, var(--void) 35%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--btn) 55%, var(--platinum)),
+    0 3px 0 var(--btn-edge),
+    0 4px 1px color-mix(in oklab, var(--void) 80%, transparent),
+    0 16px 26px -14px var(--btn-glow);
   transform: translate3d(var(--mx), calc(var(--my) - 1px), 0);
 }
 .btn3d:hover::after {
@@ -292,14 +291,13 @@
   transition: transform 0.75s var(--ease-cine);
 }
 .btn3d:active {
-  transform: translate3d(var(--mx), calc(var(--my) + 5px), 0);
+  transform: translate3d(var(--mx), calc(var(--my) + 3px), 0);
   transition-duration: 0.06s;
   box-shadow:
     inset 0 2px 6px color-mix(in oklab, var(--void) 55%, transparent),
     inset 0 0 0 1px color-mix(in oklab, var(--btn) 70%, var(--platinum)),
     0 1px 0 var(--btn-edge),
-    0 2px 0 1px color-mix(in oklab, var(--void) 85%, transparent),
-    0 8px 16px -8px var(--btn-glow);
+    0 8px 16px -10px var(--btn-glow);
 }
 .btn3d[disabled],
 .btn3d[aria-disabled="true"] {
@@ -312,29 +310,42 @@
   --btn-edge: oklch(0.2 0.09 264);
   --btn-glow: color-mix(in oklab, var(--electric) 60%, transparent);
 }
+/* Secondary: dark smoked glass, thin border, quiet interaction. */
 .btn3d--steel {
-  --btn: oklch(0.26 0.016 265);
-  --btn-deep: oklch(0.15 0.012 268);
-  --btn-edge: oklch(0.08 0.008 265);
-  --btn-glow: color-mix(in oklab, var(--void) 90%, transparent);
-  backdrop-filter: blur(10px);
+  --btn-glow: color-mix(in oklab, var(--void) 85%, transparent);
+  background: color-mix(in oklab, var(--obsidian) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid color-mix(in oklab, var(--silver) 28%, transparent);
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 12%, transparent),
+    0 10px 22px -18px var(--void);
+}
+.btn3d--steel::before {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--platinum) 10%, transparent), transparent);
+}
+.btn3d--steel:hover {
+  filter: none;
+  border-color: color-mix(in oklab, var(--silver) 48%, transparent);
+  background: color-mix(in oklab, var(--obsidian) 66%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 16%, transparent),
+    0 14px 26px -18px var(--void);
+}
+.btn3d--steel:active {
+  box-shadow: inset 0 2px 6px color-mix(in oklab, var(--void) 55%, transparent);
 }
 .btn3d--sm {
   min-height: 2.5rem;
-  padding: 0.5rem 1.05rem;
-  font-size: 0.9rem;
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--platinum) 55%, transparent),
-    inset 0 -2px 0 color-mix(in oklab, var(--void) 40%, transparent),
-    inset 0 0 0 1px color-mix(in oklab, var(--btn) 70%, var(--platinum)),
-    0 4px 0 var(--btn-edge),
-    0 5px 0 1px color-mix(in oklab, var(--void) 85%, transparent),
-    0 14px 22px -10px var(--btn-glow);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  border-radius: 8px;
 }
 .btn3d--lg {
-  min-height: 3.6rem;
-  padding: 1rem 2.2rem;
-  font-size: 1.2rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.55rem;
+  font-size: 1rem;
+  border-radius: 10px;
 }
 
 /* ---------- Motion primitives (mask + wipe reveals, never plain fades) ---------- */
@@ -462,8 +473,7 @@
 
 @media (max-width: 380px) {
   .btn3d--lg {
-    padding: 0.85rem 1.1rem;
-    font-size: 1rem;
-    letter-spacing: 0.1em;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9375rem;
   }
 }

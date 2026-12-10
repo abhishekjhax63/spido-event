@@ -410,6 +410,13 @@
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
+@keyframes cine-zoom {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.11); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[cine-zoom"] { animation: none !important; transform: scale(1.04); }
+}
 
 .light-sweep {
   background-image:

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Loader } from "@/components/spido/Loader";
 import { Hero } from "@/components/spido/Hero";
 import { SwingTransition } from "@/components/spido/SwingTransition";
-import { Portals } from "@/components/spido/Portals";
+import { Experiences } from "@/components/spido/Experiences";
 import { Gaming, StateChampionship } from "@/components/spido/Gaming";
 import { AiMasterclass, Hackathon, Rounds } from "@/components/spido/Innovation";
 import { Faq, FinalCta, HallOfChampions, Partners, Schedule } from "@/components/spido/Misc";
@@ -20,7 +20,7 @@ function Index() {
     <>
       <Loader onDone={done} />
       <Hero play={play} />
-      <Portals />
+      <Experiences />
       <SwingTransition word="ARENA" scene="Scene 02 — Swinging into the arena" tone="crimson" />
       <Gaming />
       <StateChampionship />

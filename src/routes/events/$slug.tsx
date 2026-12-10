@@ -1,12 +1,19 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button3D } from "@/components/spido/Button3D";
 import { PageHero } from "@/components/spido/Misc";
 import { Rounds } from "@/components/spido/Innovation";
 import { Reveal } from "@/components/spido/Reveal";
-import { EVENTS, getEvent } from "@/data/events";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { EVENTS, EVENT_DETAIL, FAQ, getEvent } from "@/data/events";
 import { EVENT_IMAGE } from "@/data/media";
 import { formatInr } from "@/lib/registration";
+import { cn } from "@/lib/utils";
 
 function Missing() {
   return (
@@ -33,11 +40,41 @@ export const Route = createFileRoute("/events/$slug")({
   component: EventPage,
 });
 
+/** A titled block of detail; renders an "Announcing Soon" line when the data isn't confirmed. */
+function Detail({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rv-rise border-t border-silver/15 py-8">
+      <h3 className="hud text-silver">{title}</h3>
+      <div className="mt-4">{children}</div>
+    </div>
+  );
+}
+
+function Bullets({ items, tone, pending }: { items: string[]; tone: string; pending?: string }) {
+  if (!items.length) {
+    return <p className="text-platinum/70">{pending ?? "Announcing Soon"}</p>;
+  }
+  return (
+    <ul className="grid gap-2.5 sm:grid-cols-2">
+      {items.map((it) => (
+        <li key={it} className="flex items-start gap-3 text-platinum">
+          <span className={cn("mt-[0.55em] h-[2px] w-4 shrink-0 -skew-x-[30deg]", tone)} />
+          {it}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function EventPage() {
   const { event: e } = Route.useLoaderData();
   const red = e.universe === "gaming";
+  const detail = EVENT_DETAIL[e.slug];
+  const accentText = red ? "text-crimson" : "text-electric-soft";
+  const accentBg = red ? "bg-crimson" : "bg-electric";
   const words = e.name.split(" ");
   const split = Math.ceil(words.length / 2);
+  const price = e.fee ? formatInr(e.fee) : "To be announced";
   return (
     <>
       <PageHero
@@ -51,34 +88,88 @@ function EventPage() {
         <p className="mt-2">{e.summary}</p>
       </PageHero>
 
-      <section className="px-5 pb-20 sm:px-10">
+      <section className="px-5 pb-28 sm:px-10 lg:pb-20">
         <Reveal className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className={`hud rv-rise ${red ? "text-crimson" : "text-electric-soft"}`}>
-              {e.slug === "ai-masterclass" ? "Potential topics" : "What to expect"}
-            </p>
-            <ol className="mt-4">
-              {e.facts.map((f, i) => (
-                <li
-                  key={f}
-                  className="rv-rise flex items-baseline gap-5 border-b border-silver/15 py-4"
-                  style={{ "--i": i } as CSSProperties}
-                >
-                  <span className={`hud ${red ? "text-crimson" : "text-electric-soft"}`}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-display text-3xl text-platinum sm:text-4xl">{f}</span>
-                </li>
-              ))}
-            </ol>
+            <Detail title={e.slug === "ai-masterclass" ? "Session overview" : "What to expect"}>
+              <ol>
+                {e.facts.map((f, i) => (
+                  <li
+                    key={f}
+                    className="flex items-baseline gap-5 border-b border-silver/15 py-4 last:border-0"
+                    style={{ "--i": i } as CSSProperties}
+                  >
+                    <span className={cn("hud", accentText)}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-3xl text-platinum sm:text-4xl">{f}</span>
+                  </li>
+                ))}
+              </ol>
+            </Detail>
+
+            <Detail title="Format">
+              <Bullets items={detail.format} tone={accentBg} />
+            </Detail>
+
+            <Detail title="Rules">
+              <Bullets
+                items={detail.rules}
+                tone={accentBg}
+                pending="Rules will be shared with registered participants."
+              />
+            </Detail>
+
+            <Detail title="Facilities">
+              <Bullets
+                items={detail.facilities}
+                tone={accentBg}
+                pending="Facilities: Announcing Soon."
+              />
+            </Detail>
+
+            <Detail title="Prize & rewards">
+              <p className="text-platinum">{detail.prize ?? "Announcing Soon."}</p>
+            </Detail>
+
+            <div className="rv-rise border-t border-silver/15 py-8">
+              <h3 className="hud text-silver">Questions</h3>
+              <Accordion type="single" collapsible className="mt-4">
+                {FAQ.map((f, i) => (
+                  <AccordionItem key={f.q} value={`q${i}`} className="border-silver/15">
+                    <AccordionTrigger className="font-display gap-6 py-5 text-left text-xl text-platinum hover:text-platinum hover:no-underline sm:text-2xl">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="max-w-2xl pb-5 text-base text-silver">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
+
           <aside className="glass notch rv-rise self-start p-7 sm:p-9 lg:sticky lg:top-32 lg:col-span-5">
             <p className="hud text-silver">{e.fee ? "Entry" : "Fee & eligibility"}</p>
-            <p className="font-display text-metal mt-2 text-7xl">
-              {e.fee ? formatInr(e.fee) : "To be announced"}
-            </p>
-            {e.fee && <p className="hud mt-1 text-silver">per team · {e.teamSize} players</p>}
+            <p className="font-display text-metal mt-2 text-7xl">{price}</p>
+            {e.fee && (
+              <p className="hud mt-1 text-silver">
+                per team · {e.teamSize} players
+              </p>
+            )}
             <dl className="mt-6 grid gap-3 border-t border-silver/15 pt-6 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-silver">Team size</dt>
+                <dd className="text-platinum">
+                  {e.teamSize ? `${e.teamSize} players` : "Announcing Soon"}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-silver">Eligibility</dt>
+                <dd className="max-w-[60%] text-right text-platinum">{detail.eligibility}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-silver">Format</dt>
+                <dd className="text-platinum">{e.kind === "team" ? "Offline squad" : "Offline"}</dd>
+              </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-silver">Venue</dt>
                 <dd className="text-platinum">Amity University Patna</dd>
@@ -131,6 +222,19 @@ function EventPage() {
           ))}
         </div>
       </nav>
+
+      {/* Compact sticky registration bar for phones, kept clear of the page content. */}
+      <div className="glass fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-silver/20 px-4 py-3 lg:hidden">
+        <div className="min-w-0">
+          <p className="hud truncate text-silver">{e.shortName}</p>
+          <p className="font-display text-2xl leading-tight text-platinum">{price}</p>
+        </div>
+        <Button3D asChild size="md" variant={red ? "crimson" : "electric"}>
+          <Link to="/register" search={{ event: e.slug }}>
+            {e.cta}
+          </Link>
+        </Button3D>
+      </div>
     </>
   );
 }

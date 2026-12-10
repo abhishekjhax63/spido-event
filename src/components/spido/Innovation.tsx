@@ -5,7 +5,7 @@ import { Reveal, Line, SceneTag } from "./Reveal";
 import { NeuralCore } from "./three-scenes";
 import { Dust } from "./Dust";
 import { MEDIA } from "@/data/media";
-import { getEvent, HACKATHON_ROUNDS } from "@/data/events";
+import { getEvent, HACKATHON_GROUPS, HACKATHON_ROUNDS } from "@/data/events";
 import { parallax, useGsap } from "@/lib/motion";
 
 const CODE = [
@@ -20,7 +20,6 @@ const CODE = [
 /** Scene 03 — Hackathon. */
 export function Hackathon() {
   const ref = useGsap<HTMLElement>((env, root) => parallax(env, root));
-  const facts = getEvent("hackathon")?.facts ?? [];
   return (
     <section
       ref={ref}
@@ -97,18 +96,23 @@ export function Hackathon() {
               </Link>
             </div>
           </div>
-          <ol className="grid content-start sm:grid-cols-2 sm:gap-x-12 lg:col-span-8">
-            {facts.map((f, i) => (
-              <li
-                key={f}
-                className="rv-rise flex items-baseline gap-5 border-t border-electric-soft/20 py-4"
-                style={{ "--i": i } as CSSProperties}
-              >
-                <span className="hud text-electric-soft">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-platinum">{f}</span>
-              </li>
+          <div className="grid content-start gap-x-12 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+            {HACKATHON_GROUPS.map((g, gi) => (
+              <div key={g.label} className="rv-rise" style={{ "--i": gi } as CSSProperties}>
+                <p className="hud text-electric-soft">{g.label}</p>
+                <ul className="mt-3">
+                  {g.items.map((it) => (
+                    <li
+                      key={it}
+                      className="border-t border-electric-soft/20 py-3 text-platinum last:border-b"
+                    >
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </Reveal>
     </section>
@@ -120,8 +124,18 @@ const STAGE_POS = [
   { x: "50%", y: "32%" },
   { x: "83.3%", y: "38%" },
 ];
-const ENERGY_PATH =
+/** A single silk strand threads all three rounds. */
+const STRAND_PATH =
   "M-40,240 C60,240 140,222 199,220 C340,206 460,176 600,160 C740,150 880,176 1000,190 C1090,200 1170,196 1240,206";
+/** Small web anchors where the strand meets each round. */
+const ANCHORS = STAGE_POS.flatMap((p) => {
+  const x = (parseFloat(p.x) / 100) * 1200;
+  const y = (parseFloat(p.y) / 100) * 500;
+  return Array.from({ length: 8 }, (_, k) => {
+    const a = ((k * 360) / 8 + 22) * (Math.PI / 180);
+    return `M${x.toFixed(1)},${y.toFixed(1)} L${(x + Math.cos(a) * 58).toFixed(1)},${(y + Math.sin(a) * 58).toFixed(1)}`;
+  });
+});
 
 function Glyph({ i }: { i: number }) {
   // 01 blueprint cube · 02 assembling blocks · 03 stage spotlight
@@ -178,7 +192,7 @@ function Glyph({ i }: { i: number }) {
   );
 }
 
-/** Three rounds joined by an energy pathway that charges as you scroll. Vertical on phones. */
+/** Three rounds joined by a silk web strand that draws itself as you scroll. Vertical on phones. */
 export function Rounds() {
   const ref = useGsap<HTMLDivElement>(({ ScrollTrigger, reduced }, root) => {
     const stages = Array.from(root.querySelectorAll<HTMLElement>("[data-stage]"));
@@ -211,7 +225,7 @@ export function Rounds() {
         className="relative mx-auto mt-14 max-w-[1500px] md:h-[620px]"
         style={{ "--p": 0 } as CSSProperties}
       >
-        {/* Desktop pathway */}
+        {/* Desktop web strand: a thin silk line that wires the three rounds together */}
         <svg
           aria-hidden
           viewBox="0 0 1200 500"
@@ -219,22 +233,35 @@ export function Rounds() {
           className="absolute inset-0 hidden h-full w-full overflow-visible md:block"
           fill="none"
         >
+          {ANCHORS.map((d, i) => (
+            <path key={`a${i}`} d={d} stroke="var(--silver)" strokeOpacity="0.16" strokeWidth="0.5" />
+          ))}
+          <path d={STRAND_PATH} stroke="var(--electric)" strokeOpacity="0.1" strokeWidth="6" />
+          <path d={STRAND_PATH} stroke="var(--silver)" strokeOpacity="0.18" strokeWidth="1" />
           <path
-            id="energy"
-            d={ENERGY_PATH}
-            stroke="var(--silver)"
-            strokeOpacity="0.2"
-            strokeWidth="2"
-          />
-          <path
-            d={ENERGY_PATH}
+            d={STRAND_PATH}
             pathLength={1}
             stroke="var(--electric-soft)"
-            strokeWidth="3"
+            strokeWidth="1.6"
+            strokeLinecap="round"
             strokeDasharray="1"
             style={{
               strokeDashoffset: "calc(1 - var(--p))",
-              filter: "drop-shadow(0 0 8px var(--electric))",
+              filter: "drop-shadow(0 0 6px var(--electric))",
+            }}
+          />
+          {/* A finer silk twist flutters along the strand as it draws */}
+          <path
+            d={STRAND_PATH}
+            pathLength={1}
+            stroke="var(--platinum)"
+            strokeOpacity="0.5"
+            strokeWidth="0.6"
+            strokeLinecap="round"
+            strokeDasharray="0.014 0.05"
+            style={{
+              strokeDashoffset: "calc(0.6 - var(--p) * 0.6)",
+              filter: "drop-shadow(0 0 3px var(--electric))",
             }}
           />
         </svg>

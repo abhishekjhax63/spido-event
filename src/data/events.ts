@@ -117,6 +117,98 @@ export const EVENTS: SpidoEvent[] = [
 export const getEvent = (slug: string): SpidoEvent | undefined =>
   EVENTS.find((e) => e.slug === slug);
 
+/** Shared gaming facilities, shown once across both tournaments. */
+export const GAMING_FACILITIES = [
+  { icon: "wifi", label: "Free Wi-Fi" },
+  { icon: "lunch", label: "Lunch included" },
+  { icon: "charging", label: "Charging points" },
+  { icon: "arena", label: "Competitive gaming experience" },
+] as const;
+
+/** Rewards, kept separate from the facilities so each idea stays legible. */
+export const GAMING_REWARDS = [
+  "Winner prizes for each game",
+  "Gifts and awards",
+  "Top three teams recognised in Free Fire and BGMI",
+] as const;
+
+/** Hackathon information grouped the way it is briefed. */
+export const HACKATHON_GROUPS = [
+  { label: "Event Domain", items: ["E-commerce"] },
+  {
+    label: "Competition Format",
+    items: ["Round 01 — Ideate", "Round 02 — Build", "Round 03 — Pitch"],
+  },
+  {
+    label: "Important Rules",
+    items: [
+      "The problem statement is revealed on event day",
+      "No pre-built projects allowed",
+      "Development must happen during the event",
+    ],
+  },
+  {
+    label: "Participant Benefits",
+    items: [
+      "Free Wi-Fi",
+      "Food and charging facilities",
+      "Exclusive merchandise for every attendee",
+      "Networking opportunities",
+      "Marketing exposure",
+    ],
+  },
+  { label: "Winner Rewards", items: ["Winner prizes and goodies"] },
+] as const;
+
+export interface EventDetail {
+  eligibility: string;
+  format: string[];
+  rules: string[];
+  facilities: string[];
+  /** Prize line, or null while it is not announced. */
+  prize: string | null;
+}
+
+const GAMING_FORMAT = ["Squad battle royale, played offline", "Held on campus at Amity University Patna"];
+const GAMING_RULES = ["Four players per team", "Offline participation only", "₹599 registration per team"];
+const GAMING_PRIZE = "Prizes, gifts and awards for the top three teams in each game.";
+
+/** Extra detail used on the individual event pages. Unknown facts stay unannounced. */
+export const EVENT_DETAIL: Record<EventSlug, EventDetail> = {
+  "free-fire": {
+    eligibility: "Open to students. Teams of four players.",
+    format: GAMING_FORMAT,
+    rules: GAMING_RULES,
+    facilities: GAMING_FACILITIES.map((f) => f.label),
+    prize: GAMING_PRIZE,
+  },
+  bgmi: {
+    eligibility: "Open to students. Teams of four players.",
+    format: GAMING_FORMAT,
+    rules: GAMING_RULES,
+    facilities: GAMING_FACILITIES.map((f) => f.label),
+    prize: GAMING_PRIZE,
+  },
+  hackathon: {
+    eligibility: "Team size and eligibility: announcing soon.",
+    format: ["Three rounds — Ideate, Build, Pitch", "Offline development during the event"],
+    rules: [
+      "Problem statement revealed on event day",
+      "No pre-built projects allowed",
+      "Development must happen during the event",
+    ],
+    facilities: ["Free Wi-Fi", "Food and charging facilities", "Exclusive merchandise"],
+    prize: "Winner prizes and goodies — announcing soon.",
+  },
+  "ai-masterclass": {
+    eligibility: "Open to all attendees. Details announcing soon.",
+    format: ["Hands-on masterclass session"],
+    rules: [],
+    facilities: [],
+    prize: null,
+  },
+};
+
 export const HACKATHON_ROUNDS = [
   {
     n: "01",

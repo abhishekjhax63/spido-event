@@ -9,11 +9,6 @@ const TILE = {
   md: "h-16 w-16",
   lg: "h-20 w-20 sm:h-24 sm:w-24",
 } as const;
-const WIDE = {
-  sm: "h-9 w-[4.75rem]",
-  md: "h-12 w-[7rem]",
-  lg: "h-16 w-[9.5rem]",
-} as const;
 
 /**
  * Reusable sponsor logo. The supplied artwork is never re-coloured, stretched or filtered —
@@ -38,7 +33,7 @@ export function PartnerLogo({
   className?: string;
   style?: CSSProperties;
 }) {
-  const box = mark.tile ? TILE[size] : WIDE[size];
+  const box = TILE[size];
   return (
     <Reveal className={cn("block", className)} style={{ "--i": delay, ...style } as CSSProperties}>
       <span className={cn("rv-rise block")}>
@@ -46,10 +41,8 @@ export function PartnerLogo({
           <span aria-hidden className="partner-logo__sweep" />
           <span
             className={cn(
-              "partner-logo__stage grid place-items-center overflow-hidden",
+              "partner-logo__stage grid place-items-center overflow-hidden rounded-[22%]",
               box,
-              mark.tile ? "rounded-[22%]" : "rounded-md",
-              mark.lightPlate && "bg-platinum",
             )}
           >
             <img
@@ -59,10 +52,7 @@ export function PartnerLogo({
               height={mark.h}
               loading="lazy"
               decoding="async"
-              className={cn(
-                "block",
-                mark.tile ? "h-full w-full object-cover" : "max-h-full max-w-full object-contain",
-              )}
+              className="block h-full w-full object-cover"
             />
           </span>
           {label && <span className="hud mt-3 text-center text-silver">{label}</span>}

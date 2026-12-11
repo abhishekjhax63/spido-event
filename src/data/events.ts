@@ -3,8 +3,9 @@ export type EventSlug = "free-fire" | "bgmi" | "hackathon" | "ai-masterclass";
 export type Universe = "gaming" | "innovation";
 
 /**
- * An official partner brand mark. The artwork is supplied as-is; all presentation
- * (glass base, metallic sweep, hover lift) lives in the PartnerLogo component, so
+ * An official partner brand mark. Every mark is supplied as a full-bleed square
+ * app-icon tile and the artwork is used exactly as-is; all presentation (glass
+ * base, metallic sweep, hover lift) lives in the PartnerLogo component, so
  * nothing ever re-colours or distorts the official logo.
  */
 export interface PartnerMark {
@@ -15,10 +16,6 @@ export interface PartnerMark {
   /** Intrinsic pixel size — reserves space so the mark never causes layout shift. */
   w: number;
   h: number;
-  /** Full-bleed square marks are clipped to a rounded app-icon tile. */
-  tile?: boolean;
-  /** Dark-on-light marks sit on a neutral light plate so they stay legible on dark surfaces. */
-  lightPlate?: boolean;
 }
 
 /** The four supplied partner logos, centralised in public/assets/partners. */
@@ -29,7 +26,6 @@ export const PARTNER_MARKS = {
     src: "/assets/partners/fragnado.png",
     w: 512,
     h: 512,
-    tile: true,
   } satisfies PartnerMark,
   buyhatke: {
     key: "buyhatke",
@@ -37,15 +33,13 @@ export const PARTNER_MARKS = {
     src: "/assets/partners/buyhatke.png",
     w: 512,
     h: 512,
-    tile: true,
   } satisfies PartnerMark,
   aws: {
     key: "aws",
     name: "AWS",
-    src: "/assets/partners/aws.jpg",
-    w: 1200,
-    h: 700,
-    lightPlate: true,
+    src: "/assets/partners/aws.png",
+    w: 512,
+    h: 512,
   } satisfies PartnerMark,
   fireblaze: {
     key: "fireblaze",
@@ -53,7 +47,6 @@ export const PARTNER_MARKS = {
     src: "/assets/partners/fireblaze.svg",
     w: 100,
     h: 100,
-    tile: true,
   } satisfies PartnerMark,
 } as const;
 

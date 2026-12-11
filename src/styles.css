@@ -236,7 +236,7 @@
   letter-spacing: 0.01em;
   color: var(--platinum);
   text-shadow: 0 1px 1px color-mix(in oklab, var(--void) 55%, transparent);
-  border-radius: 9px;
+  border-radius: 8px;
   background: linear-gradient(
     180deg,
     color-mix(in oklab, var(--btn) 78%, var(--platinum)) 0%,
@@ -249,7 +249,7 @@
     inset 0 0 0 1px color-mix(in oklab, var(--btn) 60%, var(--platinum)),
     0 2px 0 var(--btn-edge),
     0 3px 1px color-mix(in oklab, var(--void) 80%, transparent),
-    0 12px 20px -14px var(--btn-glow);
+    0 8px 16px -13px var(--btn-glow);
   transform: translate3d(var(--mx), var(--my), 0);
   transition:
     transform 0.2s var(--ease-cine),
@@ -283,7 +283,7 @@
     inset 0 0 0 1px color-mix(in oklab, var(--btn) 55%, var(--platinum)),
     0 3px 0 var(--btn-edge),
     0 4px 1px color-mix(in oklab, var(--void) 80%, transparent),
-    0 16px 26px -14px var(--btn-glow);
+    0 11px 20px -14px var(--btn-glow);
   transform: translate3d(var(--mx), calc(var(--my) - 1px), 0);
 }
 .btn3d:hover::after {
@@ -297,7 +297,7 @@
     inset 0 2px 6px color-mix(in oklab, var(--void) 55%, transparent),
     inset 0 0 0 1px color-mix(in oklab, var(--btn) 70%, var(--platinum)),
     0 1px 0 var(--btn-edge),
-    0 8px 16px -10px var(--btn-glow);
+    0 5px 12px -10px var(--btn-glow);
 }
 .btn3d[disabled],
 .btn3d[aria-disabled="true"] {
@@ -469,6 +469,25 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .step-in { animation: none; }
+}
+
+/* ---------- Industrial caution marquee (COMING SOON banner) ---------- */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-x var(--marquee-duration, 30s) linear infinite;
+}
+/* Diagonal black-on-yellow hazard stripes for the banner edges. */
+.caution-stripes {
+  background-image: repeating-linear-gradient(-45deg, #080808 0 9px, #ffd600 9px 18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
 
 @media (max-width: 380px) {

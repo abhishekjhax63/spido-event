@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Loader } from "@/components/spido/Loader";
 import { Hero } from "@/components/spido/Hero";
+import { CautionBanner } from "@/components/spido/CautionBanner";
 import { SwingTransition } from "@/components/spido/SwingTransition";
 import { Experiences } from "@/components/spido/Experiences";
 import { Gaming, StateChampionship } from "@/components/spido/Gaming";
@@ -20,6 +21,7 @@ function Index() {
     <>
       <Loader onDone={done} />
       <Hero play={play} />
+      <CautionBanner />
       <Experiences />
       <SwingTransition word="ARENA" scene="Scene 02 — Swinging into the arena" tone="crimson" />
       <Gaming />

@@ -16,7 +16,6 @@ import { formatInr } from "@/lib/registration";
 import { cn } from "@/lib/utils";
 
 const GAMING = EVENTS.filter((e) => e.universe === "gaming");
-const INNOVATION = EVENTS.filter((e) => e.universe === "innovation");
 
 /** Category navigation for the events section. */
 const CATEGORIES = [
@@ -97,43 +96,45 @@ function Showcase({ event, tone, i }: { event: SpidoEvent; tone: Tone; i: number
     facts.push("Team size · Announcing Soon", `Offline · Day 0${event.day}`);
   }
   return (
-    <Reveal className="rv-rise h-full" style={{ "--i": i } as CSSProperties}>
-      <InteractiveEventPoster image={EVENT_IMAGE[event.slug]} alt="" tone={tone} className="h-full">
-        <div className="flex flex-1 flex-col p-6 sm:p-8">
-          <h4 className="font-display text-4xl text-platinum sm:text-5xl xl:text-6xl">
-            {event.shortName}
-          </h4>
-          <p className="mt-3 text-sm text-silver">{event.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {facts.map((f) => (
-              <li key={f}>
-                <Chip tone={tone}>{f}</Chip>
-              </li>
-            ))}
-          </ul>
-          {event.partner && (
-            <p className="hud mt-6 text-silver">
-              {red ? "Gaming partner · " : "Partner · "}
-              <span className="text-platinum">{event.partner.name}</span>
-            </p>
-          )}
-          <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-4 pt-7">
-            <Button3D asChild size="lg" variant={red ? "crimson" : "electric"}>
-              <Link to="/register" search={{ event: event.slug }}>
-                {event.cta}
+    <Reveal className="h-full">
+      <div className="rv-rise h-full" style={{ "--i": i } as CSSProperties}>
+        <InteractiveEventPoster image={EVENT_IMAGE[event.slug]} alt="" tone={tone} className="h-full">
+          <div className="flex flex-1 flex-col p-6 sm:p-8">
+            <h4 className="font-display text-4xl text-platinum sm:text-5xl xl:text-6xl">
+              {event.shortName}
+            </h4>
+            <p className="mt-3 text-sm text-silver">{event.summary}</p>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {facts.map((f) => (
+                <li key={f}>
+                  <Chip tone={tone}>{f}</Chip>
+                </li>
+              ))}
+            </ul>
+            {event.partner && (
+              <p className="hud mt-6 text-silver">
+                {red ? "Gaming partner · " : "Partner · "}
+                <span className="text-platinum">{event.partner.name}</span>
+              </p>
+            )}
+            <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-4 pt-7">
+              <Button3D asChild size="lg" variant={red ? "crimson" : "electric"}>
+                <Link to="/register" search={{ event: event.slug }}>
+                  {event.cta}
+                </Link>
+              </Button3D>
+              <Link
+                to="/events/$slug"
+                params={{ slug: event.slug }}
+                className="group/link hud inline-flex items-center gap-2 text-silver transition-colors hover:text-platinum"
+              >
+                View Details
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
               </Link>
-            </Button3D>
-            <Link
-              to="/events/$slug"
-              params={{ slug: event.slug }}
-              className="group/link hud inline-flex items-center gap-2 text-silver transition-colors hover:text-platinum"
-            >
-              View Details
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-            </Link>
+            </div>
           </div>
-        </div>
-      </InteractiveEventPoster>
+        </InteractiveEventPoster>
+      </div>
     </Reveal>
   );
 }
@@ -217,22 +218,12 @@ function GamingGroup() {
           <p className="hud text-silver">Proposed gaming partner · subject to approval</p>
           <p className="font-display text-metal text-4xl italic sm:text-5xl">Fragnado eSports</p>
         </div>
+        <p className="rv-rise relative mt-8 border-l-2 border-crimson pl-4 text-sm text-silver">
+          Rank 01 squads are proposed to advance to the state-level championship — subject to
+          confirmation. The ₹10,00,000 prize pool belongs to that state-level event, not the campus
+          championship.
+        </p>
       </Reveal>
-    </div>
-  );
-}
-
-function InnovationGroup() {
-  return (
-    <div id="innovation" className="scroll-mt-28">
-      <GroupHeader day="Day 02 — Innovation & AI" title="Two ways to build the future" tone="electric" />
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
-        {INNOVATION.map((e, i) => (
-          <div key={e.slug} className="lg:col-span-6">
-            <Showcase event={e} tone="electric" i={i * 2} />
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -313,19 +304,14 @@ export function Experiences({ heading = true }: { heading?: boolean }) {
           <p className="hud rv-rise flex items-center gap-3 text-crimson">
             <span className="h-px w-10 bg-current" /> The Experiences
           </p>
-          <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-display text-[15vw] leading-[0.86] sm:text-8xl xl:text-[9rem]">
-              <span className="rv-line" style={{ "--i": 0 } as CSSProperties}>
-                <span>Explore the</span>
-              </span>
-              <span className="rv-line" style={{ "--i": 1 } as CSSProperties}>
-                <span className="text-metal">Events</span>
-              </span>
-            </h2>
-            <p className="rv-rise max-w-xs text-lg text-silver">
-              Two days. Four experiences.
-            </p>
-          </div>
+          <h2 className="font-display mt-6 text-[13vw] leading-[0.88] sm:text-7xl xl:text-[7.5rem]">
+            <span className="rv-line" style={{ "--i": 0 } as CSSProperties}>
+              <span>Two Days.</span>
+            </span>
+            <span className="rv-line" style={{ "--i": 1 } as CSSProperties}>
+              <span className="text-metal">Four Experiences.</span>
+            </span>
+          </h2>
         </Reveal>
       )}
 
@@ -340,23 +326,35 @@ export function Experiences({ heading = true }: { heading?: boolean }) {
         {filter === "all" ? (
           <>
             <GamingGroup />
-            <CinematicSectionTransition tone="crimson" label="Enter the lab" />
-            <InnovationGroup />
+            <CinematicSectionTransition tone="electric" label="Day 02 · The hackathon" />
+            <FilteredGroup
+              ids={["hackathon"]}
+              day="Day 02 — E-Commerce Hackathon"
+              title="Build what doesn't exist yet"
+              tone="electric"
+            />
+            <CinematicSectionTransition tone="crimson" label="AI Masterclass" />
+            <FilteredGroup
+              ids={["ai-masterclass"]}
+              day="AI Masterclass"
+              title="The intelligence revolution"
+              tone="electric"
+            />
           </>
         ) : filter === "gaming" ? (
           <GamingGroup />
         ) : filter === "hackathon" ? (
           <FilteredGroup
             ids={["hackathon"]}
-            day="Day 02 — Innovation & AI"
-            title="E-Commerce Hackathon"
+            day="Day 02 — E-Commerce Hackathon"
+            title="Build what doesn't exist yet"
             tone="electric"
           />
         ) : (
           <FilteredGroup
             ids={["ai-masterclass"]}
-            day="Day 02 — Innovation & AI"
-            title="AI Masterclass"
+            day="AI Masterclass"
+            title="The intelligence revolution"
             tone="electric"
           />
         )}

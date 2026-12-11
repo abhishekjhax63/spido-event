@@ -18,11 +18,12 @@ export const MEDIA = {
   /** Cut-out of the SPIDO figure mid-swing, transparent, for scene transitions. */
   swing: `${IMG}/swing.webp`,
   /**
-   * Hero figure for the cursor reveal. One source image drives both layers so the
-   * dark base and the colourful reveal stay pixel-aligned: the base is the same
-   * frame passed through a desaturating CSS filter, the reveal is the original.
+   * Full-screen hero wallpaper for the cursor reveal. One source image drives both
+   * layers so the monochrome base and the colourful reveal stay pixel-aligned: the
+   * base is the same frame passed through a desaturating CSS filter, the reveal is
+   * the original frame.
    */
-  heroFigure: `${IMG}/hero-figure.jpg`,
+  heroFull: `${IMG}/hero-full.jpg`,
 };
 
 export const EVENT_IMAGE: Record<EventSlug, string> = {

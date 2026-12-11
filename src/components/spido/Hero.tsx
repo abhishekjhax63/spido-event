@@ -2,78 +2,59 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { Button3D } from "./Button3D";
-import { CinematicCharacter } from "./Cinematic";
+import { CursorRevealHero } from "./Cinematic";
 import { Dust } from "./Dust";
 import { Web } from "./Web";
 import { MEDIA } from "@/data/media";
 import { useGsap } from "@/lib/motion";
 
-/** The oversized SPIDO lockup, centred in the stage so the figure crosses its letters. */
-const TYPE = "font-display absolute inset-0 flex items-center justify-center text-[32vw] leading-[0.76] tracking-[-0.02em]";
+/** Supporting facts for the compact bottom-left composition. */
+const FACTS = [
+  "Two days. Four experiences.",
+  "Amity University Patna",
+  "Gaming • Hackathon • AI Masterclass",
+] as const;
 
-/** SPIDO, with the small, letter-spaced EVENT sub-mark on the front layer so it reads over the figure. */
-function Wordmark({ sub }: { sub?: boolean }) {
+/** Oversized SPIDO lockup: large, condensed, clamp-sized and never clipped by the nav. */
+function Wordmark() {
   return (
-    <span className="flex flex-col items-center">
-      <span className="flex">
-        {"SPIDO".split("").map((c, i) => (
-          <span key={i} className="overflow-hidden pb-[0.04em]">
-            <span data-letter className="block">
-              {c}
-            </span>
-          </span>
-        ))}
-      </span>
-      {sub && (
-        <span className="mt-[0.02em] overflow-hidden pb-[0.02em]">
-          <span
-            data-letter
-            className="block font-mono text-[0.115em] font-normal tracking-[0.6em] pl-[0.6em] text-platinum"
-            style={{ WebkitTextStrokeWidth: 0 }}
-          >
-            EVENT
+    <div data-type className="pointer-events-none absolute inset-x-0 top-[55%] -translate-y-1/2 text-center">
+      <h1 className="font-display text-[clamp(3.75rem,min(35vw,50vh),28rem)] leading-[0.78] tracking-[-0.015em] text-platinum/95 [text-shadow:0_2px_34px_color-mix(in_oklab,var(--void)_75%,transparent)]">
+        <span className="block overflow-hidden pb-[0.04em]">
+          <span data-letter className="block">
+            SPIDO
           </span>
         </span>
-      )}
-    </span>
+      </h1>
+      <p className="mt-1 font-mono text-[clamp(0.7rem,1.5vw,1.1rem)] tracking-[0.62em] pl-[0.62em] text-platinum/80">
+        <span data-letter className="block">
+          EVENT
+        </span>
+      </p>
+    </div>
   );
 }
 
-/** Scene 01 — Arrival. The hero drops in on a strand, lands, then web-shoots out of frame as you scroll. */
+/** Scene 01 — Arrival. A single full-screen frame: monochrome until the cursor reveals colour. */
 export function Hero({ play }: { play: boolean }) {
   const ref = useGsap<HTMLElement>(({ gsap, reduced, mobile }, root) => {
     if (reduced) return;
     const q = gsap.utils.selector(root);
+    // Cinematic scene change as the hero leaves: the image drifts deeper, the type
+    // rises and a strand draws toward the banner below. Native scroll is never hijacked.
     gsap
       .timeline({
-        scrollTrigger: { trigger: root, start: "top top", end: "+=120%", pin: true, scrub: 0.5 },
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
       })
-      // Cinematic camera zoom on the whole stage
-      .to(q("[data-scene]"), { scale: 1.22, ease: "none", duration: 1 }, 0)
-      .to(q("[data-ui]"), { autoAlpha: 0, y: -40, duration: 0.2 }, 0.02)
+      .to(q("[data-stage]"), { scale: 1.14, yPercent: mobile ? 3 : 5, ease: "none" }, 0)
+      .to(q("[data-type]"), { yPercent: -38, autoAlpha: 0.15, ease: "none" }, 0)
+      .to(q("[data-ui]"), { yPercent: 26, autoAlpha: 0, ease: "none" }, 0)
       .fromTo(
-        q("[data-shot] line"),
+        q("[data-strand] line"),
         { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: 0.18, ease: "power2.in" },
-        0.12,
-      )
-      .to(q("[data-type]"), { scale: 1.28, yPercent: -5, duration: 0.7, ease: "none" }, 0.1)
-      .to(
-        q("[data-fly]"),
-        {
-          x: mobile ? "70vw" : "52vw",
-          y: "-95svh",
-          rotation: 24,
-          scale: 0.72,
-          filter: "blur(4px)",
-          duration: 0.42,
-          ease: "power2.in",
-        },
-        0.3,
-      )
-      .to(q("[data-shot]"), { autoAlpha: 0, duration: 0.1 }, 0.7)
-      .to(q("[data-type]"), { autoAlpha: 0, duration: 0.25 }, 0.72)
-      .to(q("[data-redwash]"), { opacity: 1, duration: 0.4 }, 0.6);
+        { strokeDashoffset: 0, ease: "none" },
+        0,
+      );
   });
 
   useEffect(() => {
@@ -82,48 +63,25 @@ export function Hero({ play }: { play: boolean }) {
     const q = gsap.utils.selector(root);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!play) {
-      gsap.set(q("[data-drop]"), { yPercent: -150 });
-      gsap.set(q("[data-letter]"), { yPercent: 108 });
-      gsap.set(q("[data-in]"), { autoAlpha: 0 });
+      gsap.set(q("[data-letter]"), { yPercent: 110 });
+      gsap.set(q("[data-stage]"), { autoAlpha: 0 });
+      gsap.set(q("[data-ui]"), { autoAlpha: 0 });
       return;
     }
     const tl = gsap
       .timeline()
+      .fromTo(q("[data-stage]"), { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.4, ease: "power3.out" }, 0)
       .fromTo(
         q("[data-letter]"),
-        { yPercent: 108 },
+        { yPercent: 110 },
         { yPercent: 0, duration: 1.1, stagger: 0.07, ease: "power4.out" },
-        0,
+        0.25,
       )
       .fromTo(
-        q("[data-drop]"),
-        { yPercent: -150 },
-        { yPercent: 0, duration: 1.1, ease: "power2.in" },
-        0.15,
-      )
-      .fromTo(
-        q("[data-turn]"),
-        { scale: 1.06, autoAlpha: 0 },
-        { scale: 1, autoAlpha: 1, duration: 1, ease: "power3.out" },
-        1.1,
-      )
-      .fromTo(
-        q("[data-impact]"),
-        { scaleX: 0.1, opacity: 0.9 },
-        { scaleX: 1, opacity: 0, duration: 0.9, ease: "power2.out" },
-        1.25,
-      )
-      .fromTo(
-        q("[data-rope]"),
-        { scaleY: 1 },
-        { scaleY: 0, duration: 0.45, ease: "power2.in" },
-        1.4,
-      )
-      .fromTo(
-        q("[data-in]"),
+        q("[data-ui]"),
         { autoAlpha: 0, y: 26 },
-        { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.09, ease: "power3.out" },
-        1.35,
+        { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out" },
+        1,
       );
     return () => {
       tl.kill();
@@ -133,139 +91,102 @@ export function Hero({ play }: { play: boolean }) {
   return (
     <section
       ref={ref}
-      className="relative flex h-[100svh] min-h-[660px] flex-col overflow-hidden bg-void"
-      aria-label="SPIDO — Enter the Multiverse"
+      className="relative flex h-[100svh] min-h-[620px] flex-col overflow-hidden bg-void"
+      aria-label="SPIDO Event — Play. Build. Innovate."
     >
-      {/* Pure black cinematic ground: a single crimson bloom, nothing else. */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-[-10%] h-[70%] bg-[radial-gradient(55%_60%_at_50%_75%,color-mix(in_oklab,var(--blood)_55%,transparent),transparent)] blur-2xl motion-safe:animate-[fog-drift_20s_ease-in-out_infinite_alternate]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(110%_80%_at_50%_30%,transparent_45%,color-mix(in_oklab,var(--void)_88%,transparent)_100%)]"
-      />
-
-      {/* The stage — type, figure and cursor-revealed identity */}
-      <div data-scene className="relative min-h-0 flex-1 origin-[50%_58%]">
-        {/* Type behind the character */}
-        <h1 data-type className={`${TYPE} text-platinum/95`}>
-          <Wordmark />
-        </h1>
-
-        {/* Character */}
-        <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-[2svh]">
-          <div data-fly className="origin-[70%_18%]">
-            <div data-drop className="relative">
-              <span
-                data-rope
-                aria-hidden
-                className="absolute bottom-[92%] left-[47%] h-[140svh] w-px origin-top bg-linear-to-b from-transparent via-silver to-platinum"
-              />
-              <div
-                data-turn
-                className="pointer-events-auto aspect-[41/70] h-[56svh] max-h-[620px] min-h-[300px]"
-              >
-                <CinematicCharacter
-                  src={MEDIA.heroFigure}
-                  alt="A masked hero whose true colours are revealed as the cursor moves"
-                  className="h-full w-full"
-                />
-              </div>
-              <span
-                data-impact
-                aria-hidden
-                className="absolute -inset-x-1/4 bottom-[2%] h-6 rounded-[50%] bg-silver/50 opacity-0 blur-xl"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* The same type again, outlined, in front: letters cross over the character. */}
-        <div data-type aria-hidden className={`${TYPE} text-outline pointer-events-none`}>
-          <Wordmark sub />
-        </div>
+      {/* Layers 0 + 1 — full-screen monochrome base with the pointer-revealed colour frame. */}
+      <div data-stage className="absolute inset-0 origin-[50%_60%]">
+        <CursorRevealHero
+          src={MEDIA.heroFull}
+          alt="Spider-Man across the multiverse — monochrome until your cursor reveals the colour"
+          radius={196}
+          activeRadius={232}
+          depth={10}
+          pos="50% 42%"
+          className="absolute inset-0"
+          imgClassName="scale-[1.06]"
+        />
       </div>
 
-      {/* Foreground */}
-      <Web className="absolute top-0 left-0 h-[46vmin] w-[46vmin] origin-top-left opacity-40 motion-safe:animate-[sway_7s_ease-in-out_infinite_alternate]" />
+      {/* Layer 2 — readability gradients. Light enough that they never hide the reveal. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-void/85 via-void/25 to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_100%_at_50%_20%,transparent_62%,color-mix(in_oklab,var(--void)_62%,transparent)_100%)]"
+      />
+
+      {/* Layer 3 — decorative web strands and dust. */}
+      <Web className="pointer-events-none absolute top-0 left-0 h-[44vmin] w-[44vmin] origin-top-left opacity-35 motion-safe:animate-[sway_7s_ease-in-out_infinite_alternate]" />
       <Web
         seed={19}
-        className="absolute top-0 right-0 h-[30vmin] w-[30vmin] -scale-x-100 opacity-25"
+        className="pointer-events-none absolute top-0 right-0 h-[30vmin] w-[30vmin] -scale-x-100 opacity-20"
       />
+      <Dust />
+
+      {/* Layer 4 — the SPIDO EVENT lockup. */}
+      <Wordmark />
+
+      {/* A single strand that draws itself toward the section below as you scroll. */}
       <svg
-        data-shot
+        data-strand
         aria-hidden
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-0 h-full w-full"
       >
         <line
-          x1="54"
-          y1="52"
-          x2="100"
-          y2="-2"
+          x1="50"
+          y1="72"
+          x2="50"
+          y2="100"
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={1}
-          stroke="var(--platinum)"
-          strokeWidth="0.16"
+          stroke="var(--silver)"
+          strokeWidth="0.08"
         />
       </svg>
-      <Dust />
-      <div
-        data-redwash
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-tr from-void via-blood/50 to-crimson/30 opacity-0 mix-blend-screen"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-t from-void via-void/85 to-transparent"
-      />
 
-      {/* Copy */}
+      {/* Layer 5 — event information and CTAs, compact, bottom-left, clear of the face. */}
       <div
         data-ui
-        className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col gap-6 px-5 pb-8 sm:px-10 sm:pb-12 lg:flex-row lg:items-end lg:justify-between"
+        className="relative z-10 mx-auto mt-auto flex w-full max-w-[1320px] flex-col gap-5 px-5 pb-8 sm:px-10 sm:pb-12"
       >
-        <div>
-          <p data-in className="hud flex items-center gap-3 text-crimson">
-            <span className="h-px w-10 bg-crimson" /> Enter the Multiverse
-          </p>
-          <p
-            data-in
-            className="font-display mt-3 text-[12vw] text-platinum sm:text-6xl lg:text-7xl"
-          >
-            Play. Build. <span className="text-crimson">Innovate.</span>
-          </p>
-          <div data-in className="mt-6 flex flex-wrap gap-4">
-            <Button3D asChild size="lg">
-              <Link to="/register">Register Now</Link>
-            </Button3D>
-            <Button3D asChild variant="steel" size="lg">
-              <Link to="/" hash="experiences">
-                Explore Events
-              </Link>
-            </Button3D>
-          </div>
+        <p className="font-display text-[11vw] leading-[0.9] text-platinum [text-shadow:0_2px_22px_color-mix(in_oklab,var(--void)_85%,transparent)] sm:text-5xl lg:text-6xl">
+          Play. Build. <span className="text-crimson">Innovate.</span>
+        </p>
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-silver [text-shadow:0_1px_10px_color-mix(in_oklab,var(--void)_85%,transparent)]">
+          {FACTS.map((f, i) => (
+            <li key={f} className="flex items-center gap-4">
+              {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-crimson/70" />}
+              {f}
+            </li>
+          ))}
+          <li className="flex items-center gap-4">
+            <span aria-hidden className="h-1 w-1 rounded-full bg-crimson/70" />
+            <span className="text-crimson">Dates announcing soon.</span>
+          </li>
+        </ul>
+        <div className="flex flex-wrap gap-3">
+          <Button3D asChild>
+            <Link to="/register">Register Now</Link>
+          </Button3D>
+          <Button3D asChild variant="steel">
+            <Link to="/" hash="experiences">
+              Explore Events
+            </Link>
+          </Button3D>
         </div>
-        <dl
-          data-in
-          className="hud hidden grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-silver sm:grid lg:text-right"
-        >
-          <dt className="text-crimson lg:order-2">01</dt>
-          <dd className="text-platinum lg:order-1">Amity University Patna</dd>
-          <dt className="text-crimson lg:order-4">02</dt>
-          <dd className="lg:order-3">Two-Day Technology Festival</dd>
-          <dt className="text-crimson lg:order-6">03</dt>
-          <dd className="lg:order-5">Dates Announcing Soon</dd>
-        </dl>
       </div>
 
+      {/* Scroll cue */}
       <div
         data-ui
         aria-hidden
-        className="absolute bottom-0 left-1/2 hidden h-20 w-px -translate-x-1/2 overflow-hidden lg:block"
+        className="absolute bottom-0 left-1/2 hidden h-16 w-px -translate-x-1/2 overflow-hidden lg:block"
       >
         <span className="block h-full w-full origin-top bg-linear-to-b from-platinum to-crimson motion-safe:animate-[strand-drop_2.2s_ease-in-out_infinite]" />
       </div>

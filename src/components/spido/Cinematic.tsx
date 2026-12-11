@@ -15,38 +15,45 @@ import { cn } from "@/lib/utils";
  * users get the static base frame.
  * ------------------------------------------------------------------------- */
 interface CursorRevealHeroProps {
-  /** The single source frame. The dark base is derived from it with a CSS filter. */
+  /** The single source frame. The monochrome base is derived from it with a CSS filter. */
   src: string;
   alt: string;
   /** Resting reveal radius in px (desktop). */
   radius?: number;
   /** Radius while the pointer is actively engaged. */
   activeRadius?: number;
-  /** Depth parallax travel of the whole stage, in px. */
+  /** Depth parallax travel of the whole stage, in px. Pair with an over-scaled image. */
   depth?: number;
+  /** object-position applied to both layers so the subject stays framed. */
+  pos?: string;
   className?: string;
   imgClassName?: string;
-  /** Ken-burns / camera zoom applied to both layers equally. */
+  /** Ken-burns drift applied to both layers equally. */
   zoom?: boolean;
   children?: ReactNode;
 }
 
 /** Feathered spotlight. Same mask on the reveal layer and its illumination. */
 const SPOTLIGHT_MASK =
-  "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 68%, rgba(0,0,0,0.45) 84%, transparent 100%)";
-/** Controlled crimson + cyan illumination that rises with the spotlight. */
+  "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 62%, rgba(0,0,0,0.5) 82%, transparent 100%)";
+/** A whisper of crimson + cyan bloom so the reveal reads as light rather than a flat disc. */
 const SPOTLIGHT_LIGHT =
-  "radial-gradient(circle var(--r) at var(--mx,50%) var(--my,40%), color-mix(in oklab, var(--crimson) 48%, transparent) 0%, color-mix(in oklab, var(--electric) 26%, transparent) 46%, transparent 76%)";
+  "radial-gradient(circle var(--r) at var(--mx,50%) var(--my,42%), color-mix(in oklab, var(--crimson) 20%, transparent) 0%, color-mix(in oklab, var(--electric) 12%, transparent) 50%, transparent 78%)";
+/** Monochrome base: black-and-white, darkened but clearly readable. */
+const BASE_FILTER = "grayscale(1) contrast(1.08) brightness(0.46)";
+/** Original frame for the reveal, lifted so the red suit and cyan light pop. */
+const REVEAL_FILTER = "saturate(1.4) contrast(1.08) brightness(1.2)";
 
 export function CursorRevealHero({
   src,
   alt,
-  radius = 168,
-  activeRadius = 236,
-  depth = 14,
+  radius = 200,
+  activeRadius = 264,
+  depth = 10,
+  pos = "50% 42%",
   className,
   imgClassName,
-  zoom = true,
+  zoom = false,
   children,
 }: CursorRevealHeroProps) {
   const stage = useRef<HTMLDivElement>(null);
@@ -78,14 +85,29 @@ export function CursorRevealHero({
     };
     let raf = 0;
     let running = false;
+    let touchDown = false;
 
     const paint = () => {
       const layer = revealLayer.current;
       const light = lightLayer.current;
-      el.style.setProperty("--mx", `${st.x.toFixed(1)}px`);
-      el.style.setProperty("--my", `${st.y.toFixed(1)}px`);
-      if (layer) layer.style.setProperty("--r", `${st.r.toFixed(1)}px`);
-      if (light) light.style.setProperty("--r", `${(st.r * 1.35).toFixed(1)}px`);
+      const mx = `${st.x.toFixed(1)}px`;
+      const my = `${st.y.toFixed(1)}px`;
+      el.style.setProperty("--mx", mx);
+      el.style.setProperty("--my", my);
+      // The reveal layer ships its own --mx/--my defaults, and an element's own
+      // custom-property declaration beats the value inherited from the stage — so
+      // the pointer coordinates must be written directly onto it, otherwise the
+      // spotlight mask stays pinned to the layer centre.
+      if (layer) {
+        layer.style.setProperty("--mx", mx);
+        layer.style.setProperty("--my", my);
+        layer.style.setProperty("--r", `${st.r.toFixed(1)}px`);
+      }
+      if (light) {
+        light.style.setProperty("--mx", mx);
+        light.style.setProperty("--my", my);
+        light.style.setProperty("--r", `${(st.r * 1.35).toFixed(1)}px`);
+      }
       el.style.setProperty("--px", `${(-st.parallax * depth).toFixed(2)}px`);
       el.style.setProperty("--py", `${(-st.parallax * depth * 0.6).toFixed(2)}px`);
     };
@@ -119,6 +141,16 @@ export function CursorRevealHero({
       raf = requestAnimationFrame(tick);
     };
 
+    const pointIn = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      return (
+        e.clientX >= r.left &&
+        e.clientX <= r.right &&
+        e.clientY >= r.top &&
+        e.clientY <= r.bottom
+      );
+    };
+
     const local = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       st.tx = e.clientX - r.left;
@@ -126,7 +158,24 @@ export function CursorRevealHero({
       st.parallax = (e.clientX - r.left) / r.width - 0.5;
     };
 
-    const enter = (e: PointerEvent) => {
+    const leave = () => {
+      if (!st.active && st.tr === 0) return;
+      st.active = false;
+      st.tr = 0;
+      start();
+    };
+
+    // Listeners live on the window so the spotlight keeps tracking over the floating
+    // navigation and the CTA block, which sit outside the hero in the DOM. The hero
+    // rectangle gate keeps the effect inside the hero; buttons and links keep their
+    // own handlers and native scrolling is untouched.
+    const move = (e: PointerEvent) => {
+      if (!pointIn(e)) {
+        leave();
+        return;
+      }
+      // A touch drag only reveals while the finger is down; page scroll stays free.
+      if (e.pointerType === "touch" && !touchDown) return;
       st.preview = 0;
       local(e);
       if (!st.active && st.r === 0) {
@@ -138,28 +187,10 @@ export function CursorRevealHero({
       st.tr = activeRadius;
       start();
     };
-    const move = (e: PointerEvent) => {
-      if (e.pointerType === "touch") {
-        // A touch drag only reveals while the finger is down; page scroll stays free.
-        if (!st.active) return;
-      } else if (!st.active) {
-        st.x = st.tx;
-        st.y = st.ty;
-      }
-      st.preview = 0;
-      local(e);
-      st.active = true;
-      st.tr = activeRadius;
-      start();
-    };
-    const leave = () => {
-      st.active = false;
-      st.tr = 0;
-      start();
-    };
     const down = (e: PointerEvent) => {
       // Touch: a tap or a drag places the spotlight under the finger.
-      if (e.pointerType === "mouse") return;
+      if (e.pointerType === "mouse" || !pointIn(e)) return;
+      touchDown = true;
       st.preview = 0;
       local(e);
       st.x = st.tx;
@@ -171,6 +202,7 @@ export function CursorRevealHero({
     };
     const up = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
+      touchDown = false;
       leave();
     };
 
@@ -198,22 +230,18 @@ export function CursorRevealHero({
     );
     io.observe(el);
 
-    el.addEventListener("pointerenter", enter);
-    el.addEventListener("pointermove", move, { passive: true });
-    el.addEventListener("pointerleave", leave);
-    el.addEventListener("pointerdown", down);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", leave);
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
 
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      el.removeEventListener("pointerenter", enter);
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("pointerdown", down);
-      el.removeEventListener("pointerup", up);
-      el.removeEventListener("pointercancel", leave);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
     };
   }, [radius, activeRadius, depth]);
 
@@ -226,38 +254,34 @@ export function CursorRevealHero({
       )}
       data-cursor-reveal
     >
-      {/* Layer 01 — the dark, desaturated base. Derived from the *same* frame as the
-          reveal so the two layers can never drift out of alignment. */}
+      {/* Layer 0 — the monochrome base. Derived from the *same* frame as the reveal
+          so the two layers can never drift out of alignment. */}
       <img
         src={src}
         alt={alt}
-        width={820}
-        height={1400}
         draggable={false}
+        style={{ objectPosition: pos, filter: BASE_FILTER }}
         className={cn(
-          "pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_16%] select-none",
-          "[filter:brightness(0.30)_saturate(0.14)_contrast(1.08)]",
+          "pointer-events-none absolute inset-0 h-full w-full object-cover select-none",
           zoom && "motion-safe:animate-[cine-zoom_26s_ease-in-out_infinite_alternate]",
           imgClassName,
         )}
       />
-      {/* Layer 02 — the original full-colour frame, revealed through the feathered
+      {/* Layer 1 — the original full-colour frame, revealed through the feathered
           spotlight that follows the pointer. */}
       <div
         ref={revealLayer}
         aria-hidden
-        className="pointer-events-none absolute inset-0 [--mx:50%] [--my:40%] [--r:0px]"
+        className="pointer-events-none absolute inset-0 [--mx:50%] [--my:42%] [--r:0px]"
         style={{ maskImage: SPOTLIGHT_MASK, WebkitMaskImage: SPOTLIGHT_MASK }}
       >
         <img
           src={src}
           alt=""
-          width={820}
-          height={1400}
           draggable={false}
+          style={{ objectPosition: pos, filter: REVEAL_FILTER }}
           className={cn(
-            "pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_16%] select-none",
-            "[filter:saturate(1.42)_contrast(1.1)_brightness(1.34)]",
+            "pointer-events-none absolute inset-0 h-full w-full object-cover select-none",
             zoom && "motion-safe:animate-[cine-zoom_26s_ease-in-out_infinite_alternate]",
             imgClassName,
           )}
@@ -270,10 +294,10 @@ export function CursorRevealHero({
         className="pointer-events-none absolute inset-0 mix-blend-screen [--r:0px]"
         style={{ background: SPOTLIGHT_LIGHT }}
       />
-      {/* Cinematic falloff so the stage melts into the black frame */}
+      {/* Cinematic falloff, kept light so it never swallows the reveal at the edges */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_95%_at_50%_38%,transparent_52%,color-mix(in_oklab,var(--void)_82%,transparent)_88%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(125%_100%_at_50%_38%,transparent_62%,color-mix(in_oklab,var(--void)_58%,transparent)_100%)]"
       />
       {!reduced && (
         <span
@@ -288,25 +312,6 @@ export function CursorRevealHero({
       )}
       {children}
     </div>
-  );
-}
-
-/** The hero character: the reveal stage, framed and vignetted so it sits in black. */
-export function CinematicCharacter({
-  src,
-  alt,
-  className,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-}) {
-  return (
-    <CursorRevealHero
-      src={src}
-      alt={alt}
-      className={cn("drop-shadow-[0_40px_60px_var(--void)]", className)}
-    />
   );
 }
 

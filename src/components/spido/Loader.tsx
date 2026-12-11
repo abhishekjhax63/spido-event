@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { SpiderEmblem } from "./Logo";
+import { ShieldEmblem } from "./Logo";
 import { Web } from "./Web";
 import { MEDIA } from "@/data/media";
 
@@ -8,7 +8,7 @@ import { MEDIA } from "@/data/media";
 let played = false;
 export const introAlreadyPlayed = () => played;
 
-/** Cinematic intro. Tracks real asset loading, is skippable, and collapses to a cut for reduced motion. */
+/** Cinematic intro: an eight-stage shield-and-spider assembly. Skippable, and a cut for reduced motion. */
 export function Loader({ onDone }: { onDone: () => void }) {
   const [gone, setGone] = useState(played);
   const [pct, setPct] = useState(0);
@@ -75,40 +75,74 @@ export function Loader({ onDone }: { onDone: () => void }) {
     }
 
     const q = gsap.utils.selector(el);
+    const frame = q("[data-shield-frame]");
+    const plates = q("[data-shield-plate]");
+    const sheen = q(".logo-shield__sheen--live");
+    const stage = q("[data-stage]");
     const legs = q("[data-leg]");
     const t = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.current = t;
+
+    /* ---- Stage 1 — Darkness: everything waits off-frame. ---- */
     gsap.set(q("[data-emblem]"), {
-      rotateY: -75,
-      rotateX: 18,
-      scale: 0.8,
-      transformPerspective: 900,
+      rotateY: -68,
+      rotateX: 16,
+      scale: 0.86,
+      transformPerspective: 1000,
+      transformOrigin: "50% 50%",
     });
+    gsap.set(frame, { scale: 0.5, opacity: 0, svgOrigin: "60 76" });
+    gsap.set(plates, { svgOrigin: "60 76", opacity: 0 });
+    gsap.set(q("[data-shield-plate='l']"), { x: -120, rotation: -26 });
+    gsap.set(q("[data-shield-plate='r']"), { x: 120, rotation: 26 });
+    gsap.set(q("[data-web-ambient]"), { opacity: 0 });
+    gsap.set(q("[data-strand]"), { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set(legs, {
-      x: (i) => (i % 2 ? 1 : -1) * (40 + i * 9),
-      y: (i) => (i < 4 ? -1 : 1) * (30 + i * 7),
+      x: (i) => (i % 2 ? 1 : -1) * (48 + i * 10),
+      y: (i) => (i < 4 ? -1 : 1) * (34 + i * 8),
       rotation: (i) => (i % 2 ? 90 : -90),
-      scale: 0.3,
+      scale: 0.28,
       opacity: 0,
       transformOrigin: "50% 50%",
     });
     gsap.set(q("[data-body]"), { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
     gsap.set(q("[data-pulse]"), { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set(q("[data-web] [data-strand]"), { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set(q("[data-letter]"), { yPercent: 110, opacity: 0 });
     gsap.set(q("[data-shot]"), { scale: 0.02, opacity: 0 });
+    gsap.set(sheen, { opacity: 0, x: 0 });
 
-    t.fromTo(
-      q("[data-laser]"),
-      { scaleX: 0, opacity: 1 },
-      { scaleX: 1, duration: 0.7, ease: "power4.inOut" },
-    )
-      .to(q("[data-laser]"), { opacity: 0, scaleY: 6, duration: 0.35 }, ">-0.05")
-      .to(
-        q("[data-web] [data-strand]"),
-        { strokeDashoffset: 0, duration: 1.1, stagger: 0.025, ease: "power2.inOut" },
-        0.45,
+    t
+      // Stage 1 — Darkness gives way to a scanning laser.
+      .fromTo(
+        q("[data-laser]"),
+        { scaleX: 0, opacity: 1 },
+        { scaleX: 1, duration: 0.55, ease: "power4.inOut" },
       )
+      .to(q("[data-laser]"), { opacity: 0, scaleY: 6, duration: 0.3 }, ">-0.05")
+      // Stage 2 — Shield Formation: black metal frame lands, crimson plates fly together.
+      .to(frame, { scale: 1, opacity: 1, duration: 0.62, ease: "power3.out" }, 0.34)
+      .to(
+        plates,
+        { x: 0, rotation: 0, opacity: 1, duration: 0.72, stagger: 0.07, ease: "back.out(1.5)" },
+        0.5,
+      )
+      .to(
+        q("[data-emblem]"),
+        { rotateY: 0, rotateX: 0, scale: 1, duration: 1.0, ease: "power3.inOut" },
+        0.5,
+      )
+      // Stage 3 — Web Construction: strands draw themselves across the shield.
+      .to(
+        q("[data-web-ambient]"),
+        { opacity: 1, duration: 0.6, ease: "power1.out" },
+        0.9,
+      )
+      .to(
+        q("[data-strand]"),
+        { strokeDashoffset: 0, duration: 1.0, stagger: 0.02, ease: "power2.inOut" },
+        1.0,
+      )
+      // Stage 4 — Spider Assembly: legs snap into place, then the body.
       .to(
         legs,
         {
@@ -117,51 +151,44 @@ export function Loader({ onDone }: { onDone: () => void }) {
           rotation: 0,
           scale: 1,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.06,
+          duration: 0.68,
+          stagger: 0.05,
           ease: "back.out(1.6)",
         },
-        0.9,
+        1.4,
       )
-      .to(q("[data-body]"), { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 1.5)
-      .to(
-        q("[data-emblem]"),
-        { rotateY: 0, rotateX: 0, scale: 1, duration: 1.1, ease: "power3.inOut" },
-        1.45,
-      )
+      .to(q("[data-body]"), { scale: 1, opacity: 1, duration: 0.44, ease: "back.out(2)" }, 1.86)
+      // Stage 5 — Energy Activation: pulses race the veins, a crimson flare blooms.
       .to(
         q("[data-pulse]"),
-        { strokeDashoffset: 0, duration: 0.5, stagger: 0.03, ease: "power2.in" },
-        2.3,
+        { strokeDashoffset: 0, duration: 0.45, stagger: 0.03, ease: "power2.in" },
+        2.06,
       )
       .fromTo(
         q("[data-flare]"),
         { opacity: 0, scale: 0.4 },
-        { opacity: 1, scale: 1.4, duration: 0.35, yoyo: true, repeat: 1 },
-        2.55,
+        { opacity: 1, scale: 1.5, duration: 0.35, yoyo: true, repeat: 1 },
+        2.24,
       )
-      .to(q("[data-letter]"), { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.07 }, 2.5)
+      // Stage 6 — Metallic Reflection: a light sweep crosses the finish.
+      .fromTo(sheen, { opacity: 1, x: 0 }, { x: 280, duration: 0.95, ease: "power2.inOut" }, 2.34)
+      .to(sheen, { opacity: 0, duration: 0.25 }, 3.2)
+      // Stage 7 — Brand Reveal: the lockup rises from the baseline.
+      .to(q("[data-letter]"), { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, 2.5)
+      // Wait here until the hero art has really loaded.
       .addPause("hold", () => {
-        // Wait here until the hero art has really loaded.
         const wait = () => (assetsReady ? t.play() : window.setTimeout(wait, 80));
         wait();
       })
-      .to(
-        q("[data-shot]"),
-        { scale: 9, opacity: 1, duration: 0.9, ease: "power3.in" },
-        "hold+=0.25",
-      )
-      .to(
-        q("[data-stage]"),
-        { scale: 3.2, opacity: 0, duration: 0.8, ease: "power3.in" },
-        "hold+=0.35",
-      )
-      .call(finish, undefined, "hold+=1.1");
+      // Stage 8 — Cinematic Transition: a web burst swallows the frame as it recedes.
+      .to(q("[data-shot]"), { scale: 9, opacity: 1, duration: 0.9, ease: "power3.in" }, "hold+=0.2")
+      .to(stage, { scale: 3.2, opacity: 0, duration: 0.8, ease: "power3.in" }, "hold+=0.32")
+      .call(finish, undefined, "hold+=1.05");
 
     const tick = () => {
-      const target = Math.min(loaded / urls.length, t.progress() / 0.72) * 100;
+      const target = Math.min(loaded / urls.length, t.progress() / 0.78) * 100;
       progress.shown += (Math.min(100, target) - progress.shown) * 0.2;
-      setPct(Math.round(assetsReady && t.progress() > 0.72 ? 100 : progress.shown));
+      setPct(Math.round(assetsReady && t.progress() > 0.78 ? 100 : progress.shown));
     };
     gsap.ticker.add(tick);
     const key = (e: KeyboardEvent) => (e.key === "Escape" || e.key === "Enter") && finish();
@@ -184,13 +211,13 @@ export function Loader({ onDone }: { onDone: () => void }) {
       aria-label="Loading SPIDO"
     >
       <div data-stage className="absolute inset-0 grid place-items-center">
-        <div data-web className="absolute inset-0">
+        <div data-web-ambient className="absolute inset-0">
           <Web
             variant="full"
             seed={11}
             spokes={16}
             rings={9}
-            className="h-full w-full opacity-35"
+            className="h-full w-full opacity-30"
           />
         </div>
         <div
@@ -221,7 +248,10 @@ export function Loader({ onDone }: { onDone: () => void }) {
           className="absolute h-72 w-72 rounded-full bg-crimson/40 opacity-0 blur-[70px]"
         />
         <div data-emblem className="relative">
-          <SpiderEmblem className="h-40 w-40 drop-shadow-[0_30px_40px_var(--void)] sm:h-56 sm:w-56" />
+          <ShieldEmblem
+            live
+            className="h-52 w-[10.4rem] drop-shadow-[0_30px_45px_var(--void)] sm:h-72 sm:w-[14.4rem]"
+          />
         </div>
       </div>
       <div data-shot className="pointer-events-none absolute inset-0 opacity-0">

@@ -471,6 +471,50 @@
   .step-in { animation: none; }
 }
 
+/* ---------- Shield emblem (navbar logo) ---------- */
+.logo-shield {
+  transform-origin: 50% 55%;
+  transition:
+    transform 0.6s var(--ease-cine),
+    filter 0.6s var(--ease-cine);
+}
+.logo-shield__web {
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+}
+.logo-shield__sheen {
+  opacity: 0;
+  transform: translateX(0);
+  transition:
+    transform 0.95s var(--ease-cine),
+    opacity 0.25s linear;
+}
+/* The intro assembly drives this rect from GSAP; hand it full control. */
+.logo-shield__sheen--live {
+  transition: none;
+}
+.logo-shield:hover {
+  transform: perspective(620px) rotateY(-13deg) rotateX(6deg) scale(1.04);
+  filter: drop-shadow(0 8px 20px color-mix(in oklab, var(--crimson) 55%, transparent));
+}
+.logo-shield:hover .logo-shield__web {
+  opacity: 1;
+}
+.logo-shield:hover .logo-shield__sheen {
+  opacity: 1;
+  transform: translateX(190px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-shield,
+  .logo-shield__web,
+  .logo-shield__sheen {
+    transition: none;
+  }
+  .logo-shield:hover {
+    transform: none;
+  }
+}
+
 /* ---------- Industrial caution marquee (COMING SOON banner) ---------- */
 @keyframes marquee-x {
   from { transform: translate3d(0, 0, 0); }

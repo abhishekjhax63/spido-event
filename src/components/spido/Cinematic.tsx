@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Reveal } from "./Reveal";
+import { Web } from "./Web";
 import { useGsap } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +60,7 @@ export function CursorRevealHero({
   const stage = useRef<HTMLDivElement>(null);
   const revealLayer = useRef<HTMLDivElement>(null);
   const lightLayer = useRef<HTMLDivElement>(null);
+  const webLayer = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
   const [hint, setHint] = useState(false);
 
@@ -107,6 +109,15 @@ export function CursorRevealHero({
         light.style.setProperty("--mx", mx);
         light.style.setProperty("--my", my);
         light.style.setProperty("--r", `${(st.r * 1.35).toFixed(1)}px`);
+      }
+      // Web strands bloom inside the same spotlight, so the reveal reads as a
+      // distortion of the web rather than a plain cut-out.
+      const web = webLayer.current;
+      if (web) {
+        web.style.setProperty("--mx", mx);
+        web.style.setProperty("--my", my);
+        web.style.setProperty("--r", `${(st.r * 0.92).toFixed(1)}px`);
+        web.style.opacity = `${Math.min(1, st.r / (activeRadius * 0.5)).toFixed(2)}`;
       }
       el.style.setProperty("--px", `${(-st.parallax * depth).toFixed(2)}px`);
       el.style.setProperty("--py", `${(-st.parallax * depth * 0.6).toFixed(2)}px`);
@@ -294,6 +305,21 @@ export function CursorRevealHero({
         className="pointer-events-none absolute inset-0 mix-blend-screen [--r:0px]"
         style={{ background: SPOTLIGHT_LIGHT }}
       />
+      {/* Web distortion — procedural strands surface only inside the revealed disc */}
+      <div
+        ref={webLayer}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 mix-blend-screen [--mx:50%] [--my:42%] [--r:0px]"
+        style={{ maskImage: SPOTLIGHT_MASK, WebkitMaskImage: SPOTLIGHT_MASK }}
+      >
+        <Web
+          variant="full"
+          seed={9}
+          spokes={16}
+          rings={9}
+          className="h-full w-full text-electric-soft/70"
+        />
+      </div>
       {/* Cinematic falloff, kept light so it never swallows the reveal at the edges */}
       <div
         aria-hidden
@@ -498,6 +524,17 @@ export function CinematicSectionTransition({
         scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.7 },
       },
     );
+    // A web forms across the seam as the two sections hand over, then retreats.
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.7 },
+      })
+      .fromTo(
+        root.querySelector("[data-weave]"),
+        { opacity: 0, scale: 0.6, rotate: -24 },
+        { opacity: 1, scale: 1, rotate: 0, ease: "power1.out", duration: 0.5 },
+      )
+      .to(root.querySelector("[data-weave]"), { opacity: 0.2, duration: 0.5 });
   });
   return (
     <div
@@ -514,6 +551,18 @@ export function CinematicSectionTransition({
             : "bg-linear-to-r from-transparent via-electric to-transparent shadow-[0_0_24px_var(--electric)]",
         )}
       />
+      <div
+        data-weave
+        className="absolute top-1/2 left-1/2 h-[120%] w-[70vmin] max-w-none -translate-1/2 opacity-0"
+      >
+        <Web
+          variant="full"
+          seed={tone === "crimson" ? 17 : 21}
+          spokes={14}
+          rings={8}
+          className={cn("h-full w-full", tone === "crimson" ? "text-crimson/25" : "text-electric/25")}
+        />
+      </div>
       <div
         className={cn(
           "absolute top-1/2 left-1/2 h-[26vmin] w-[70vmin] -translate-1/2 rounded-[50%] blur-[90px]",

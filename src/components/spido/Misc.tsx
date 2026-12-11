@@ -276,7 +276,7 @@ export function HallOfChampions({ heading = true }: { heading?: boolean }) {
               <p className="font-display text-metal text-4xl sm:text-6xl">
                 The arena awaits its champions
               </p>
-              <p className="mt-3 text-silver">Results will be announced after the event.</p>
+              <p className="hud mt-3 text-crimson">Results Announcing Soon</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -483,6 +483,17 @@ export function Partners({ heading = true }: { heading?: boolean }) {
       id="partners"
       className="relative scroll-mt-24 overflow-hidden px-5 py-24 sm:px-10 lg:py-32"
     >
+      {/* Scene — the hero hangs upside down beside the allies */}
+      <Reveal className="pointer-events-none absolute top-0 right-[4%] hidden w-[15vw] max-w-[210px] opacity-[0.22] xl:block">
+        <span className="mx-auto block h-[22vh] w-px bg-linear-to-b from-transparent to-platinum" />
+        <img
+          src={MEDIA.hero}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="-mt-1 w-full rotate-180 drop-shadow-[0_30px_40px_var(--void)]"
+        />
+      </Reveal>
       <Reveal className="mx-auto max-w-[1320px]">
         {heading && (
           <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

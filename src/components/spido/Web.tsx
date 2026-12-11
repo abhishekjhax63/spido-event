@@ -10,6 +10,9 @@ interface Props {
   rings?: number;
   /** Adds rv-draw so strands draw themselves when a parent .rv enters view. */
   draw?: boolean;
+  /** How many spokes carry a travelling energy pulse (runs only while a parent is .is-live). */
+  flow?: number;
+  flowTone?: "crimson" | "electric";
   style?: CSSProperties;
 }
 
@@ -21,6 +24,8 @@ export function Web({
   spokes,
   rings,
   draw,
+  flow = 0,
+  flowTone = "electric",
   style,
 }: Props) {
   const web = useMemo(
@@ -68,6 +73,20 @@ export function Web({
           className={draw ? "rv-draw" : undefined}
           style={{ "--i": i + 4 } as CSSProperties}
           data-strand
+        />
+      ))}
+      {/* Energy pulses: a duplicate of the first `flow` spokes, carrying a travelling dash. */}
+      {web.spokes.slice(0, flow).map((d, i) => (
+        <path
+          key={`f${i}`}
+          d={d}
+          pathLength={1}
+          className="web-flow"
+          stroke={flowTone === "crimson" ? "var(--crimson)" : "var(--electric-soft)"}
+          strokeWidth={variant === "corner" ? 0.42 : 0.58}
+          strokeLinecap="round"
+          strokeDasharray="0.16 1"
+          style={{ "--i": i } as CSSProperties}
         />
       ))}
     </svg>

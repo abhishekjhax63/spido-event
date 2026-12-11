@@ -6,7 +6,7 @@ import { Field } from "./Field";
 import { PartnerLogo } from "./PartnerLogo";
 import { Reveal, Line, SceneTag } from "./Reveal";
 import { Web } from "./Web";
-import { SpiderEmblem } from "./Logo";
+import { SpiderArmorEmblem } from "./Logo";
 import {
   Dialog,
   DialogContent,
@@ -586,10 +586,10 @@ export function FinalCta() {
     );
     gsap.fromTo(
       root.querySelector("[data-emblem]"),
-      { scale: 0.4, rotation: -90, autoAlpha: 0 },
+      { scale: 0.6, y: 20, autoAlpha: 0 },
       {
         scale: 1,
-        rotation: 0,
+        y: 0,
         autoAlpha: 1,
         ease: "none",
         scrollTrigger: { trigger: root, start: "top 70%", end: "center 55%", scrub: 0.5 },
@@ -614,7 +614,7 @@ export function FinalCta() {
           <SceneTag n="06" label="Final Registration" />
         </div>
         <div data-emblem className="mx-auto mt-8 h-20 w-20">
-          <SpiderEmblem className="h-full w-full" />
+          <SpiderArmorEmblem title="SPIDO EVENT" className="h-full w-full" />
         </div>
         <h2 className="font-display display-1 mt-8">
           <Line>Four experiences.</Line>

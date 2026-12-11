@@ -498,47 +498,162 @@
   .step-in { animation: none; }
 }
 
-/* ---------- Shield emblem (navbar logo) ---------- */
-.logo-shield {
-  transform-origin: 50% 55%;
+/* ---------- Spider-armour emblem (the SPIDO brand mark) ---------- */
+/*
+ * The mark leans toward the pointer. The component writes --tilt-x/--tilt-y from a
+ * rAF-throttled pointermove, so all of the motion below is CSS: no timeline, no
+ * perpetual rotation.
+ */
+.spido-emblem {
+  display: block;
+  transform-origin: 50% 52%;
+  transform: perspective(760px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition:
     transform 0.6s var(--ease-cine),
     filter 0.6s var(--ease-cine);
 }
-.logo-shield__web {
-  opacity: 0.5;
-  transition: opacity 0.5s ease;
+/* Blue energy dash coiled around the rim and along each blade. Parked dark at rest. */
+.spido-emblem [data-pulse] {
+  opacity: 0;
+  transition: opacity 0.45s linear;
 }
-.logo-shield__sheen {
+.spido-emblem__eye-glow {
+  opacity: 0;
+  filter: blur(5px);
+}
+.spido-emblem__eye-shine {
+  opacity: 0.6;
+  transition: opacity 0.3s linear;
+}
+/* Moving highlight: parked off the left edge of the rim, swept across when engaged. */
+.spido-emblem__sheen {
   opacity: 0;
   transform: translateX(0);
   transition:
     transform 0.95s var(--ease-cine),
-    opacity 0.25s linear;
+    opacity 0.3s linear;
 }
-/* The intro assembly drives this rect from GSAP; hand it full control. */
-.logo-shield__sheen--live {
+/* Pointer-directed specular pool, addressed through the same vars the tilt uses. */
+.spido-emblem__glare {
+  cx: var(--glare-x, 50%);
+  cy: var(--glare-y, 50%);
+  opacity: 0;
+  transition: opacity 0.35s linear;
+}
+.spido-logo:hover .spido-emblem__sheen,
+.spido-emblem--live:hover .spido-emblem__sheen {
+  opacity: 1;
+  transform: translateX(268px);
+}
+.spido-logo:hover .spido-emblem__glare,
+.spido-emblem--live:hover .spido-emblem__glare {
+  opacity: 0.5;
+}
+.spido-logo:hover .spido-emblem__eye-glow,
+.spido-emblem--live:hover .spido-emblem__eye-glow {
+  animation: spido-eye-ignite 0.85s var(--ease-cine) forwards;
+}
+.spido-logo:hover .spido-emblem__eye-shine,
+.spido-emblem--live:hover .spido-emblem__eye-shine {
+  opacity: 0.95;
+}
+.spido-logo:hover .spido-emblem [data-pulse],
+.spido-emblem--live:hover [data-pulse] {
+  opacity: 0.95;
+  animation: spido-pulse-travel 1.5s linear infinite;
+}
+/* The blades pick up a longer shadow and a cold rim of light when engaged. */
+.spido-logo:hover [data-legs],
+.spido-emblem--live:hover [data-legs] {
+  filter: drop-shadow(0 2px 3px rgb(4 6 12 / 0.9)) drop-shadow(0 3px 8px rgb(43 157 255 / 0.4));
+}
+.spido-logo:hover .spido-emblem,
+.spido-emblem--live:hover {
+  filter: drop-shadow(0 10px 24px color-mix(in oklab, var(--electric) 42%, transparent));
+}
+
+@keyframes spido-eye-ignite {
+  0% { opacity: 0; }
+  22% { opacity: 0.9; }
+  100% { opacity: 0.3; }
+}
+/* pathLength is 1 on every pulsing path, so one dash cycle is a seamless loop. */
+@keyframes spido-pulse-travel {
+  to { stroke-dashoffset: -1.16; }
+}
+/* The intro assembles the sheen and the pulses from a GSAP timeline, so hand it full
+ * control instead of letting the hover transitions fight the tween. */
+.spido-intro .spido-emblem__sheen,
+.spido-intro .spido-emblem__glare,
+.spido-intro .spido-emblem [data-pulse] {
   transition: none;
-}
-.logo-shield:hover {
-  transform: perspective(620px) rotateY(-13deg) rotateX(6deg) scale(1.04);
-  filter: drop-shadow(0 8px 20px color-mix(in oklab, var(--crimson) 55%, transparent));
-}
-.logo-shield:hover .logo-shield__web {
-  opacity: 1;
-}
-.logo-shield:hover .logo-shield__sheen {
-  opacity: 1;
-  transform: translateX(190px);
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-shield,
-  .logo-shield__web,
-  .logo-shield__sheen {
+  .spido-emblem,
+  .spido-emblem__sheen,
+  .spido-emblem__glare,
+  .spido-emblem__eye-glow,
+  .spido-emblem__eye-shine,
+  .spido-emblem [data-pulse] {
     transition: none;
+    animation: none;
   }
-  .logo-shield:hover {
+  .spido-emblem {
     transform: none;
+  }
+  .spido-logo:hover .spido-emblem,
+  .spido-emblem--live:hover,
+  .spido-logo:hover [data-legs],
+  .spido-emblem--live:hover [data-legs] {
+    filter: none;
+  }
+  .spido-logo:hover .spido-emblem__sheen,
+  .spido-emblem--live:hover .spido-emblem__sheen {
+    opacity: 0;
+    transform: none;
+  }
+  .spido-logo:hover .spido-emblem__eye-glow,
+  .spido-emblem--live:hover .spido-emblem__eye-glow {
+    opacity: 0.3;
+    animation: none;
+  }
+}
+
+/* ---------- Travelling energy pulse on a web strand ---------- */
+/*
+ * A dash, not a dot: pathLength is 1 on every strand, so one dash cycle is exactly one
+ * pass. The pulse only runs while its own transition is on screen (`.is-live`), so an
+ * off-screen web costs nothing.
+ */
+.web-flow {
+  opacity: 0;
+}
+.is-live .web-flow {
+  opacity: 1;
+  animation: web-travel 3.6s linear infinite;
+  animation-delay: calc(var(--i, 0) * 0.42s);
+}
+@keyframes web-travel {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -0.28;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-live .web-flow {
+    animation: none;
+    opacity: 0.5;
   }
 }
 

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { SpiderEmblem, Wordmark } from "./Logo";
+import { SpiderArmorEmblem, Wordmark } from "./Logo";
 import { Button3D } from "./Button3D";
 import { PartnerLogo } from "./PartnerLogo";
 import { Reveal, Line } from "./Reveal";
@@ -17,7 +17,11 @@ export function Footer() {
           className="absolute top-10 left-1/2 h-[720px] w-[720px] max-w-none -translate-x-1/2 opacity-30"
         />
         <div className="pointer-events-none absolute top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-crimson/20 blur-[110px]" />
-        <SpiderEmblem className="rv-rise relative h-44 w-44 drop-shadow-[0_20px_40px_var(--void)] sm:h-56 sm:w-56" />
+        <SpiderArmorEmblem
+          interactive
+          title="SPIDO EVENT"
+          className="rv-rise relative h-44 w-44 drop-shadow-[0_20px_40px_var(--void)] sm:h-56 sm:w-56"
+        />
         <h2 className="font-display display-3 relative mt-10">
           <Line>Your next move</Line>
           <Line i={1} className="text-metal">

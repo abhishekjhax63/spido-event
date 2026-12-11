@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
+import { SpidoLogo } from "./Logo";
 import { Button3D } from "./Button3D";
 import { Web } from "./Web";
 import { cn } from "@/lib/utils";
@@ -77,7 +77,7 @@ export function Nav() {
           className="glass mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-4 rounded-[5px] pr-2 pl-3 sm:h-16 sm:pr-3 sm:pl-5"
         >
           <Link to="/" aria-label="SPIDO home" className="shrink-0">
-            <Logo />
+            <SpidoLogo />
           </Link>
           <ul className="hidden items-center gap-1 lg:flex">
             {LINKS.map((l) => (
@@ -128,6 +128,9 @@ export function Nav() {
           seed={21}
           className="absolute right-0 bottom-0 h-[90vw] w-[90vw] rotate-180 text-crimson opacity-40"
         />
+        <div className="rv-line relative mb-6 flex items-center border-b border-silver/12 pb-5">
+          <SpidoLogo size="sm" />
+        </div>
         <ul className="relative space-y-1">
           {LINKS.map((l, i) => (
             <li key={l.to} className="rv-line" style={{ "--i": i + 2 } as React.CSSProperties}>

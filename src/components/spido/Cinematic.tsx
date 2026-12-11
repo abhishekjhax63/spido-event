@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Reveal } from "./Reveal";
 import { Web } from "./Web";
+import { SpiderArmorEmblem } from "./Logo";
 import { useGsap } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -513,34 +514,68 @@ export function CinematicSectionTransition({
   className?: string;
 }) {
   const ref = useGsap<HTMLDivElement>(({ gsap, reduced }, root) => {
-    if (reduced) return;
-    gsap.fromTo(
-      root.querySelector("[data-band]"),
-      { scaleX: 0.2, opacity: 0.25 },
-      {
-        scaleX: 1,
-        opacity: 1,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.7 },
-      },
-    );
-    // A web forms across the seam as the two sections hand over, then retreats.
+    const mark = root.querySelector("[data-emblem]");
+    const legsR = root.querySelector('[data-legs="r"]');
+    const legsL = root.querySelector('[data-legs="l"]');
+    const band = root.querySelector("[data-band]");
+    const weave = root.querySelector("[data-weave]");
+    const glow = root.querySelector("[data-glow]");
+
+    if (reduced) {
+      gsap.set(mark, { opacity: 0.9 });
+      root.classList.add("is-live");
+      return;
+    }
+
+    // Parked: the mark is small and folded, the blades tucked against the plate.
+    gsap.set(mark, { opacity: 0, scale: 0.52, yPercent: 14, transformOrigin: "50% 50%" });
+    gsap.set(legsR, { x: -30, rotation: -9, svgOrigin: "100 100" });
+    gsap.set(legsL, { x: 30, rotation: 9, svgOrigin: "100 100" });
+    gsap.set(weave, { opacity: 0, scale: 0.52, rotate: -22 });
+
+    // One scrubbed timeline across the band's whole travel: the mark arrives, the blades
+    // unfold, strands reach for the screen edges, then everything hands over and clears.
     gsap
       .timeline({
-        scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.7 },
+        scrollTrigger: {
+          trigger: root,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.7,
+          onToggle: (self) => root.classList.toggle("is-live", self.isActive),
+        },
       })
       .fromTo(
-        root.querySelector("[data-weave]"),
-        { opacity: 0, scale: 0.6, rotate: -24 },
-        { opacity: 1, scale: 1, rotate: 0, ease: "power1.out", duration: 0.5 },
+        band,
+        { scaleX: 0.18, opacity: 0.2 },
+        { scaleX: 1, opacity: 1, ease: "power1.out", duration: 0.3 },
+        0,
       )
-      .to(root.querySelector("[data-weave]"), { opacity: 0.2, duration: 0.5 });
+      .fromTo(
+        glow,
+        { opacity: 0, scale: 0.6 },
+        { opacity: 1, scale: 1.15, ease: "power1.out", duration: 0.42 },
+        0.04,
+      )
+      .to(mark, { opacity: 1, scale: 1, yPercent: 0, ease: "power2.out", duration: 0.26 }, 0.08)
+      .to([legsR, legsL], { x: 0, rotation: 0, ease: "power3.out", duration: 0.3 }, 0.2)
+      .fromTo(
+        weave,
+        { opacity: 0, scale: 0.52, rotate: -22 },
+        { opacity: 1, scale: 1.1, rotate: 0, ease: "power1.out", duration: 0.38 },
+        0.24,
+      )
+      // Hand-off: the mark pushes toward the viewer and dissolves into the incoming web.
+      .to(mark, { scale: 1.16, ease: "power1.inOut", duration: 0.28 }, 0.52)
+      .to(mark, { opacity: 0, scale: 1.34, ease: "power2.in", duration: 0.26 }, 0.68)
+      .to(weave, { opacity: 0.24, scale: 1.28, ease: "power1.in", duration: 0.3 }, 0.7)
+      .to(band, { opacity: 0.22, duration: 0.2 }, 0.8);
   });
   return (
     <div
       ref={ref}
       aria-hidden
-      className={cn("relative h-40 overflow-hidden sm:h-56", className)}
+      className={cn("relative h-[40vh] min-h-[290px] overflow-hidden sm:h-[48vh]", className)}
     >
       <div
         data-band
@@ -552,27 +587,39 @@ export function CinematicSectionTransition({
         )}
       />
       <div
+        data-glow
+        className={cn(
+          "absolute top-1/2 left-1/2 h-[30vmin] w-[86vmin] -translate-1/2 rounded-[50%] blur-[100px]",
+          tone === "crimson" ? "bg-blood/45" : "bg-electric/35",
+        )}
+      />
+      {/* Strands reach well past the frame so the web reads as anchoring to the screen edges. */}
+      <div
         data-weave
-        className="absolute top-1/2 left-1/2 h-[120%] w-[70vmin] max-w-none -translate-1/2 opacity-0"
+        className="absolute top-1/2 left-1/2 h-[150%] w-[152vmin] max-w-none -translate-1/2 opacity-0 will-change-transform"
       >
         <Web
           variant="full"
           seed={tone === "crimson" ? 17 : 21}
-          spokes={14}
-          rings={8}
-          className={cn("h-full w-full", tone === "crimson" ? "text-crimson/25" : "text-electric/25")}
+          spokes={16}
+          rings={9}
+          flow={5}
+          flowTone={tone}
+          className={cn(
+            "h-full w-full",
+            tone === "crimson" ? "text-crimson/30" : "text-electric/30",
+          )}
         />
       </div>
+      {/* The brand mark itself — the same component the navbar and loader use. */}
       <div
-        className={cn(
-          "absolute top-1/2 left-1/2 h-[26vmin] w-[70vmin] -translate-1/2 rounded-[50%] blur-[90px]",
-          tone === "crimson" ? "bg-blood/40" : "bg-electric/30",
-        )}
-      />
+        data-emblem
+        className="absolute top-1/2 left-1/2 h-[30vmin] max-h-[272px] w-[30vmin] max-w-[272px] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+      >
+        <SpiderArmorEmblem className="h-full w-full drop-shadow-[0_18px_38px_var(--void)]" />
+      </div>
       {label && (
-        <span className="hud absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-silver/60">
-          {label}
-        </span>
+        <span className="hud absolute inset-x-0 bottom-6 text-center text-silver/60">{label}</span>
       )}
     </div>
   );

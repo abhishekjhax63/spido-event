@@ -32,7 +32,7 @@ export function Gaming() {
               / Day 01<span className="max-sm:hidden"> — Gaming Championship</span>
             </span>
           </p>
-          <h2 className="font-display mt-6 text-[13vw] sm:text-[11vw] lg:text-[9vw] xl:text-[11rem]">
+          <h2 className="font-display display-1 mt-6">
             <Line>Gaming</Line>
             <Line i={1} className="text-crimson">
               Championship
@@ -48,60 +48,77 @@ export function Gaming() {
   );
 }
 
-/** From campus to state: rotating trophy and the proposed state-level prize pool. */
+/** From campus to state: rotating trophy on the left, the proposed state-level prize pool on the right. */
 export function StateChampionship() {
   const steps = ["SPIDO Championship", "Rank 01", "State-Level Championship"];
   return (
     <section className="relative overflow-hidden px-5 py-24 sm:px-10 lg:py-32">
       <div
         aria-hidden
-        className="absolute top-1/3 left-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 rounded-full bg-crimson/15 blur-[140px]"
+        className="absolute top-1/3 left-1/2 h-[60vmin] w-[60vmin] max-w-[560px] -translate-x-1/2 rounded-full bg-crimson/15 blur-[140px]"
       />
-      <Reveal className="relative mx-auto grid max-w-[1320px] items-center gap-6 lg:grid-cols-2">
-        <div className="relative order-2 lg:order-1">
-          <Trophy3D className="mx-auto h-[56svh] min-h-[380px] w-full max-w-[640px]" />
+      <Reveal className="relative mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        {/* Left ~45% — the travelling trophy */}
+        <div className="relative lg:col-span-5">
+          <Trophy3D className="mx-auto h-[46svh] min-h-[320px] w-full max-w-[520px] sm:h-[54svh]" />
           <span
             aria-hidden
             className="absolute inset-x-[15%] bottom-4 h-10 rounded-[50%] bg-crimson/30 blur-2xl"
           />
         </div>
-        <div className="order-1 lg:order-2">
+        {/* Right ~55% — the road ahead and the proposed prize pool */}
+        <div className="lg:col-span-7">
           <p className="hud rv-rise text-crimson">The road ahead</p>
-          <h2 className="font-display mt-5 text-7xl sm:text-8xl xl:text-9xl">
+          <h2 className="font-display display-2 mt-5">
             <Line>From campus</Line>
             <Line i={1} className="text-metal">
               to state
             </Line>
           </h2>
-          <ol className="mt-10 flex flex-col gap-0 sm:flex-row sm:items-center">
+
+          {/* Eligibility timeline — vertical so it never overflows a narrow column. */}
+          <ol className="mt-8">
             {steps.map((s, i) => (
               <li
                 key={s}
-                className="rv-rise flex items-center gap-3 sm:flex-1"
+                className="rv-rise flex gap-4"
                 style={{ "--i": i * 3 } as CSSProperties}
               >
-                <span
-                  className={`grid h-9 w-9 shrink-0 rotate-45 place-items-center border ${i === 2 ? "border-crimson bg-crimson shadow-[0_0_20px_var(--crimson)]" : "border-silver/60"}`}
-                >
-                  <span className="hud -rotate-45 text-platinum">{i + 1}</span>
-                </span>
-                <span className="hud py-4 text-platinum">{s}</span>
-                {i < 2 && (
+                <span className="flex flex-col items-center">
                   <span
-                    aria-hidden
-                    className="mx-2 hidden h-px flex-1 bg-linear-to-r from-silver/60 to-crimson sm:block"
-                  />
-                )}
+                    className={`grid h-9 w-9 shrink-0 rotate-45 place-items-center border ${
+                      i === steps.length - 1
+                        ? "border-crimson bg-crimson shadow-[0_0_20px_var(--crimson)]"
+                        : "border-silver/60"
+                    }`}
+                  >
+                    <span className="hud -rotate-45 text-platinum">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
+                  {i < steps.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="my-1 w-px flex-1 bg-linear-to-b from-silver/50 to-crimson"
+                    />
+                  )}
+                </span>
+                <span className="hud pt-3 text-platinum">{s}</span>
               </li>
             ))}
           </ol>
-          <p className="font-display light-sweep mt-10 text-[19vw] leading-[0.85] sm:text-8xl xl:text-[8.5rem] whitespace-nowrap">
-            ₹10,00,000
-          </p>
-          <p className="hud mt-3 text-platinum">State-Level Prize Pool</p>
-          <p className="rv-rise mt-5 max-w-md border-l-2 border-crimson pl-4 text-sm text-silver">
+
+          {/* Prize pool — fluid type, so the full figure always stays on one line. */}
+          <div className="rv-rise mt-10 border-t border-silver/15 pt-8">
+            <p className="hud text-silver">Proposed prize pool</p>
+            <p className="font-display light-sweep mt-2 text-[clamp(2.75rem,8.5vw,6.5rem)] leading-none">
+              ₹10,00,000
+            </p>
+            <p className="hud mt-4 text-platinum">State-Level Prize Pool</p>
+          </div>
+
+          <p className="rv-rise mt-6 max-w-md border-l-2 border-crimson pl-4 text-sm text-silver">
             This is the proposed prize pool of the state-level competition that SPIDO's Rank 01 team
-            advances to. It is not SPIDO's own campus prize pool.
+            advances to — it is not SPIDO's own campus prize pool. Qualification is subject to
+            official confirmation.
           </p>
         </div>
       </Reveal>

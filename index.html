@@ -3,26 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/brand/emblem.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#030407" />
+    <link rel="canonical" href="https://spido-event.vercel.app/" />
     <title>SPIDO EVENT — Play. Build. Innovate.</title>
     <meta
       name="description"
       content="SPIDO EVENT at Amity University Patna — a two-day technology festival. Free Fire and BGMI championship, an e-commerce hackathon and an AI masterclass. Play. Build. Innovate."
     />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SPIDO EVENT" />
+    <meta property="og:url" content="https://spido-event.vercel.app/" />
     <meta property="og:title" content="SPIDO EVENT — Play. Build. Innovate." />
     <meta
       property="og:description"
       content="Two days. Four experiences. Play, build and innovate at Amity University Patna."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://spido-event.vercel.app/assets/brand/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SPIDO EVENT — the multiverse of innovation" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SPIDO EVENT — Play. Build. Innovate." />
+    <meta
+      name="twitter:description"
+      content="Two days. Four experiences. Play, build and innovate at Amity University Patna."
+    />
+    <meta name="twitter:image" content="https://spido-event.vercel.app/assets/brand/og.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800;900&display=swap"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "SPIDO EVENT",
+        "description": "A two-day technology festival at Amity University Patna: Free Fire and BGMI championship, an e-commerce hackathon and an AI masterclass.",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Amity University Patna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Patna",
+            "addressRegion": "Bihar",
+            "addressCountry": "IN"
+          }
+        },
+        "organizer": { "@type": "Organization", "name": "SPIDO EVENT" },
+        "image": "https://spido-event.vercel.app/assets/brand/og.jpg",
+        "url": "https://spido-event.vercel.app/"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

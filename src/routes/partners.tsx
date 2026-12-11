@@ -5,7 +5,8 @@ export const Route = createFileRoute("/partners")({
   component: () => (
     <>
       <PageHero kicker="Partners & sponsors" title="Powered by" accent="Allies">
-        Proposed partners, shown by name until each partnership and its official logo are approved.
+        Official partner logos. Each partnership is being finalised, so no sponsorship commitment
+        is implied until it is confirmed.
       </PageHero>
       <Partners heading={false} />
     </>

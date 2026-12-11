@@ -188,94 +188,237 @@ function glowTexture(THREE: Three, tint: [number, number, number]) {
   return tex;
 }
 
+/** Soft elliptical contact shadow captured to a texture, laid under the trophy plinth. */
+function shadowTexture(THREE: Three) {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    g.addColorStop(0, "rgba(0,0,0,0.66)");
+    g.addColorStop(0.42, "rgba(0,0,0,0.3)");
+    g.addColorStop(0.72, "rgba(0,0,0,0.08)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 const buildTrophy: Build = async (ctx) => {
-  const { THREE, scene, camera } = ctx;
+  const { THREE, scene, camera, mobile } = ctx;
   await studio(ctx);
-  camera.position.set(0, 1.5, 9.2);
-  camera.lookAt(0, 1.1, 0);
-  const metal = new THREE.MeshStandardMaterial({
-    color: 0xc9d0dc,
+  camera.position.set(0, 0.5, 10.2);
+  camera.lookAt(0, 0.45, 0);
+
+  // Polished silver, softly brushed silver, obsidian plinth and crimson energy.
+  const silver = new THREE.MeshStandardMaterial({
+    color: 0xdbe2ee,
     metalness: 1,
-    roughness: 0.16,
-    envMapIntensity: 1.25,
+    roughness: 0.1,
+    envMapIntensity: 1.55,
+    side: THREE.DoubleSide,
   });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x0b0c12, metalness: 0.9, roughness: 0.35 });
-  const red = new THREE.MeshStandardMaterial({
-    color: 0xe50932,
-    emissive: 0xe50932,
-    emissiveIntensity: 1.6,
-    metalness: 0.4,
+  const silverSoft = new THREE.MeshStandardMaterial({
+    color: 0xa9b2c2,
+    metalness: 1,
+    roughness: 0.3,
+    envMapIntensity: 1.1,
+  });
+  const obsidian = new THREE.MeshStandardMaterial({
+    color: 0x0a0b11,
+    metalness: 0.85,
     roughness: 0.4,
+    envMapIntensity: 0.9,
   });
+  const crimson = new THREE.MeshStandardMaterial({
+    color: 0xe50932,
+    emissive: 0xff1738,
+    emissiveIntensity: 2.1,
+    metalness: 0.5,
+    roughness: 0.28,
+  });
+
   const g = new THREE.Group();
   const v = (x: number, y: number) => new THREE.Vector2(x, y);
-  // Cup profile, revolved.
-  const cup = new THREE.Mesh(
-    new THREE.LatheGeometry(
-      [
-        v(0, 0.9),
-        v(0.16, 0.92),
-        v(0.2, 1.2),
-        v(0.34, 1.5),
-        v(0.7, 1.95),
-        v(1.02, 2.6),
-        v(1.14, 3.3),
-        v(1.18, 3.42),
-        v(1.08, 3.42),
-        v(1.02, 3.3),
-        v(0.9, 2.65),
-        v(0.6, 2.1),
-        v(0, 1.9),
-      ],
-      72,
-    ),
-    metal,
-  );
+  const seg = mobile ? 48 : 80;
+
+  // ---- pedestal ----------------------------------------------------------
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.26, 1.42, 0.34, seg), obsidian);
+  plinth.position.y = 0.17;
+  const plinthTop = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.24, 0.18, seg), silverSoft);
+  plinthTop.position.y = 0.43;
+  const glowRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.02, 10, seg), crimson);
+  glowRing.rotation.x = Math.PI / 2;
+  glowRing.position.y = 0.53;
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.05, 16, seg), silver);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.y = 0.64;
+  g.add(plinth, plinthTop, glowRing, collar);
+
+  // ---- stem --------------------------------------------------------------
   const stem = new THREE.Mesh(
     new THREE.LatheGeometry(
       [
-        v(0, -0.2),
-        v(0.62, -0.2),
-        v(0.6, -0.05),
-        v(0.3, 0.1),
-        v(0.16, 0.5),
-        v(0.22, 0.72),
-        v(0.16, 0.92),
-        v(0, 0.92),
+        v(0, 0),
+        v(0.54, 0),
+        v(0.5, 0.1),
+        v(0.32, 0.22),
+        v(0.19, 0.38),
+        v(0.13, 0.66),
+        v(0.22, 0.94),
+        v(0.13, 1.22),
+        v(0.17, 1.46),
+        v(0.26, 1.62),
+        v(0.26, 1.72),
+        v(0, 1.72),
       ],
-      48,
+      seg,
     ),
-    metal,
+    silver,
   );
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.98, 0.62, 6), dark);
-  base.position.y = -0.52;
-  const band = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.025, 8, 6), red);
-  band.rotation.x = Math.PI / 2;
-  band.position.y = -0.5;
-  g.add(cup, stem, base, band);
+  stem.position.y = 0.56;
+  g.add(stem);
+
+  // ---- cup ---------------------------------------------------------------
+  const CUP_BASE = 0.56 + 1.72;
+  const cup = new THREE.Mesh(
+    new THREE.LatheGeometry(
+      [
+        v(0, 0),
+        v(0.36, 0),
+        v(0.44, 0.12),
+        v(0.64, 0.52),
+        v(0.88, 1.06),
+        v(1.03, 1.62),
+        v(1.11, 2.02),
+        v(1.13, 2.16),
+        v(1.05, 2.22),
+        v(0.99, 2.24),
+        v(0.95, 2.12),
+        v(0.82, 1.62),
+        v(0.62, 1.08),
+        v(0.44, 0.64),
+        v(0.3, 0.32),
+        v(0, 0.26),
+      ],
+      seg,
+    ),
+    silver,
+  );
+  cup.position.y = CUP_BASE;
+  g.add(cup);
+
+  // Subtle crimson energy pooled inside the bowl.
+  const inner = new THREE.Mesh(
+    new THREE.SphereGeometry(0.86, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5),
+    new THREE.MeshBasicMaterial({ color: 0xff2148, transparent: true, opacity: 0.28 }),
+  );
+  inner.scale.y = 0.55;
+  inner.position.y = CUP_BASE + 0.62;
+  g.add(inner);
+  const cupGlow = new THREE.PointLight(0xff1a3c, 5, 4.5, 2);
+  cupGlow.position.y = CUP_BASE + 1.1;
+  g.add(cupGlow);
+
+  // ---- handles: one geometry, perfectly mirrored -------------------------
+  // Arc bulges outward (+X) with its opening facing the cup wall, so a single
+  // 180° turn about Y produces an identical, symmetrical partner.
+  const handleGeo = new THREE.TorusGeometry(0.5, 0.075, 18, 64, Math.PI * 1.4);
   for (const s of [1, -1]) {
-    const handle = new THREE.Mesh(
-      new THREE.TorusGeometry(0.52, 0.07, 14, 40, Math.PI * 1.15),
-      metal,
-    );
-    handle.position.set(s * 1.02, 2.62, 0);
-    handle.rotation.z = s === 1 ? -Math.PI * 0.62 : Math.PI * 0.47;
-    if (s === -1) handle.rotation.y = Math.PI;
-    g.add(handle);
+    const pivot = new THREE.Group();
+    const handle = new THREE.Mesh(handleGeo, silver);
+    handle.rotation.z = -2.199;
+    pivot.add(handle);
+    pivot.position.set(s * 1.3, 3.62, 0);
+    if (s === -1) pivot.rotation.y = Math.PI;
+    g.add(pivot);
   }
-  g.position.y = -0.4;
+
+  // ---- spider-web strands woven around the pedestal ----------------------
+  const webMat = new THREE.MeshStandardMaterial({
+    color: 0xc2cbd9,
+    metalness: 0.9,
+    roughness: 0.32,
+    transparent: true,
+    opacity: 0.42,
+  });
+  const web = new THREE.Group();
+  const SPOKES = 12;
+  for (let i = 0; i < SPOKES; i++) {
+    const a = (i / SPOKES) * Math.PI * 2;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(Math.cos(a) * 1.3, 0.12, Math.sin(a) * 1.3),
+      new THREE.Vector3(Math.cos(a) * 2.3, 0.03, Math.sin(a) * 2.3),
+      new THREE.Vector3(Math.cos(a) * 3.3, 0.1 + (i % 3) * 0.34, Math.sin(a) * 3.3),
+    ]);
+    web.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.0075, 4, false), webMat));
+  }
+  for (const rr of [1.9, 2.6, 3.15]) {
+    const pts: import("three").Vector3[] = [];
+    for (let i = 0; i < SPOKES * 2; i++) {
+      const a = (i / (SPOKES * 2)) * Math.PI * 2;
+      const rad = i % 2 === 0 ? rr : rr * 0.92;
+      pts.push(new THREE.Vector3(Math.cos(a) * rad, 0.06 + rr * 0.04, Math.sin(a) * rad));
+    }
+    web.add(
+      new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 90, 0.006, 4, true),
+        webMat,
+      ),
+    );
+  }
+  g.add(web);
+
+  // ---- contact shadow ----------------------------------------------------
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.4, 7.4),
+    new THREE.MeshBasicMaterial({
+      map: shadowTexture(THREE),
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.005;
+  g.add(shadow);
+
+  g.position.y = -2.3;
   scene.add(g);
-  const key = new THREE.PointLight(0xe50932, 60, 30);
-  key.position.set(-4, 3, 3);
-  const rim = new THREE.PointLight(0x185adb, 40, 30);
-  rim.position.set(4, 4, -2);
-  const top = new THREE.SpotLight(0xffffff, 80, 30, 0.5, 0.6);
-  top.position.set(0, 9, 3);
-  scene.add(key, rim, top);
+
+  const key = new THREE.PointLight(0xffffff, 90, 34, 2);
+  key.position.set(-4, 6, 5);
+  const redKey = new THREE.PointLight(0xe50932, 55, 30, 2);
+  redKey.position.set(-4.5, 2.6, 3.4);
+  const rim = new THREE.PointLight(0x2f6bff, 45, 30, 2);
+  rim.position.set(4.5, 4.4, -1.6);
+  const sweep = new THREE.SpotLight(0xffffff, 120, 34, 0.55, 0.7, 2);
+  sweep.position.set(-5, 7, 6);
+  scene.add(key, redKey, rim, sweep);
+
   return (t, p) => {
-    g.rotation.y = t * 0.45 + p.x * 0.4;
-    g.rotation.x = p.y * 0.08;
-    key.position.x = Math.sin(t * 0.6) * 5;
+    // Slow float with a gentle perspective rotation.
+    g.position.y = -2.3 + Math.sin(t * 0.8) * 0.07;
+    g.rotation.y = t * 0.34 + p.x * 0.5;
+    g.rotation.x = p.y * 0.07;
+    g.rotation.z = Math.sin(t * 0.5) * 0.01;
+    // Cinematic metallic sweep orbiting the cup.
+    sweep.position.set(
+      Math.sin(t * 0.55) * 6.5,
+      7 + Math.sin(t * 0.9) * 0.4,
+      Math.cos(t * 0.55) * 4 + 3,
+    );
+    // Crimson energy breathing through the ring and bowl.
+    const pulse = 0.5 + Math.sin(t * 1.6) * 0.5;
+    crimson.emissiveIntensity = 1.5 + pulse * 1.3;
+    cupGlow.intensity = 3.5 + pulse * 3.2;
+    (inner.material as import("three").MeshBasicMaterial).opacity = 0.2 + pulse * 0.18;
+    glowRing.rotation.z = t * 0.6;
+    web.rotation.y = t * 0.08;
+    redKey.position.x = Math.sin(t * 0.5) * 5;
   };
 };
 

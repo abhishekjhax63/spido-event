@@ -3,11 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedWebPath, CinematicSectionTransition, InteractiveEventPoster } from "./Cinematic";
 import { Button3D } from "./Button3D";
+import { PartnerLogo, PartnerLogoRow } from "./PartnerLogo";
 import { Reveal } from "./Reveal";
 import {
   GAMING_FACILITIES,
   GAMING_REWARDS,
   EVENTS,
+  PARTNER_MARKS,
   type EventSlug,
   type SpidoEvent,
 } from "@/data/events";
@@ -112,10 +114,17 @@ function Showcase({ event, tone, i }: { event: SpidoEvent; tone: Tone; i: number
               ))}
             </ul>
             {event.partner && (
-              <p className="hud mt-6 text-silver">
-                {red ? "Gaming partner · " : "Partner · "}
-                <span className="text-platinum">{event.partner.name}</span>
-              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <PartnerLogoRow
+                  marks={event.partner.marks}
+                  tone={red ? "crimson" : "electric"}
+                  size="sm"
+                />
+                <p className="hud text-silver">
+                  {red ? "Gaming partner · " : "Partner · "}
+                  <span className="text-platinum">{event.partner.name}</span>
+                </p>
+              </div>
             )}
             <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-4 pt-7">
               <Button3D asChild size="lg" variant={red ? "crimson" : "electric"}>
@@ -152,7 +161,7 @@ function GroupHeader({ day, title, tone }: { day: string; title: string; tone: T
         <span className="h-px w-10 bg-current" />
         <span className="whitespace-nowrap">{day}</span>
       </p>
-      <h3 className="font-display rv-rise mt-3 text-6xl sm:text-7xl xl:text-8xl">{title}</h3>
+      <h3 className="font-display display-3 rv-rise mt-3">{title}</h3>
     </Reveal>
   );
 }
@@ -214,9 +223,9 @@ function GamingGroup() {
             </ol>
           </div>
         </div>
-        <div className="rv-rise relative mt-10 flex flex-col gap-3 border-t border-silver/15 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="rv-rise relative mt-10 flex flex-col gap-5 border-t border-silver/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="hud text-silver">Proposed gaming partner · subject to approval</p>
-          <p className="font-display text-metal text-4xl italic sm:text-5xl">Fragnado eSports</p>
+          <PartnerLogo mark={PARTNER_MARKS.fragnado} tone="crimson" size="md" className="w-fit" />
         </div>
         <p className="rv-rise relative mt-8 border-l-2 border-crimson pl-4 text-sm text-silver">
           Rank 01 squads are proposed to advance to the state-level championship — subject to
@@ -304,7 +313,7 @@ export function Experiences({ heading = true }: { heading?: boolean }) {
           <p className="hud rv-rise flex items-center gap-3 text-crimson">
             <span className="h-px w-10 bg-current" /> The Experiences
           </p>
-          <h2 className="font-display mt-6 text-[13vw] leading-[0.88] sm:text-7xl xl:text-[7.5rem]">
+          <h2 className="font-display display-2 mt-6">
             <span className="rv-line" style={{ "--i": 0 } as CSSProperties}>
               <span>Two Days.</span>
             </span>

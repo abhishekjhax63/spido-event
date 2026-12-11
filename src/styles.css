@@ -113,6 +113,16 @@
     var(--platinum) 100%
   );
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /*
+   * Fluid display type scale. One clamp per heading tier so every display heading
+   * scales smoothly from 320px to ultrawide with no breakpoint resets, no overflow
+   * and no clipping behind the fixed navigation.
+   */
+  --fs-display-1: clamp(2.5rem, 12vw, 11rem);
+  --fs-display-2: clamp(2.5rem, 10vw, 8rem);
+  --fs-display-3: clamp(2.25rem, 7vw, 6rem);
+  --fs-display-4: clamp(1.75rem, 11vw, 3.75rem);
 }
 
 @layer base {
@@ -122,11 +132,15 @@
   html {
     background-color: var(--void);
     scroll-behavior: smooth;
+    /* Anchor targets clear the fixed navigation on every viewport. */
+    scroll-padding-top: 6.5rem;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* `hidden` is the fallback for engines without `clip`. */
+    overflow-x: hidden;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
@@ -162,6 +176,19 @@
 @utility text-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px color-mix(in oklab, var(--platinum) 85%, transparent);
+}
+/* Display tiers — pair with .font-display; sizes live in the :root scale above. */
+@utility display-1 {
+  font-size: var(--fs-display-1);
+}
+@utility display-2 {
+  font-size: var(--fs-display-2);
+}
+@utility display-3 {
+  font-size: var(--fs-display-3);
+}
+@utility display-4 {
+  font-size: var(--fs-display-4);
 }
 
 /* ---------- Materials ---------- */
@@ -538,5 +565,111 @@
   .btn3d--lg {
     padding: 0.7rem 1.1rem;
     font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Fixed navigation shell (respects device safe areas) ---------- */
+.site-nav {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+@media (min-width: 640px) {
+  .site-nav {
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* ---------- Small-screen comfort (no reflow of the desktop layout) ---------- */
+@media (max-width: 639px) {
+  /* Tighter HUD tracking keeps long mono labels inside narrow columns. */
+  .hud {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+  }
+  /* Every tappable button meets the ~44px touch target on phones. */
+  .btn3d--sm {
+    min-height: 2.75rem;
+  }
+}
+
+/* ---------- Sponsor marks (reusable PartnerLogo) ---------- */
+/* All presentation sits on the container: the official logo art is never touched. */
+.partner-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid color-mix(in oklab, var(--silver) 20%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--platinum) 8%, transparent) 0%, transparent 40%),
+    color-mix(in oklab, var(--obsidian) 62%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 18%, transparent),
+    0 22px 44px -34px var(--void);
+  transition:
+    transform 0.5s var(--ease-cine),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.partner-logo--electric {
+  border-color: color-mix(in oklab, var(--electric-soft) 22%, transparent);
+}
+/* Controlled metallic light sweep, kept behind the mark so it never alters the logo. */
+.partner-logo__sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 42%,
+    color-mix(in oklab, var(--platinum) 55%, transparent) 50%,
+    transparent 58%
+  );
+  transform: translateX(-170%) skewX(-16deg);
+  opacity: 0;
+  transition:
+    transform 0.95s var(--ease-cine),
+    opacity 0.4s ease;
+}
+.partner-logo__stage {
+  position: relative;
+  z-index: 1;
+}
+.partner-logo:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--silver) 46%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 26%, transparent),
+    0 26px 42px -28px color-mix(in oklab, var(--crimson) 55%, transparent);
+}
+.partner-logo--electric:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--platinum) 26%, transparent),
+    0 26px 42px -28px color-mix(in oklab, var(--electric) 60%, transparent);
+}
+.partner-logo:hover .partner-logo__sweep {
+  opacity: 1;
+  transform: translateX(170%) skewX(-16deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-logo,
+  .partner-logo__sweep {
+    transition: none;
+  }
+  .partner-logo:hover {
+    transform: none;
+  }
+  .partner-logo:hover .partner-logo__sweep {
+    opacity: 0;
   }
 }

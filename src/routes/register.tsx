@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { RegisterWizard } from "@/components/spido/RegisterWizard";
+import { PartnerLogoRow } from "@/components/spido/PartnerLogo";
 import { Reveal, Line } from "@/components/spido/Reveal";
 import { Web } from "@/components/spido/Web";
 import { getEvent } from "@/data/events";
@@ -33,7 +34,7 @@ function Register() {
           >
             <span className="h-px w-10 bg-current" /> Registration
           </p>
-          <h1 className="font-display mt-5 text-[17vw] sm:text-8xl xl:text-9xl">
+          <h1 className="font-display display-2 mt-5">
             <Line>Claim your</Line>
             <Line i={1} className={blue ? "text-electric-soft" : "text-crimson"}>
               place
@@ -43,6 +44,18 @@ function Register() {
             Gaming squads register four players at ₹599 per team. Hackathon and AI Masterclass are
             collecting interest until fees and eligibility are confirmed.
           </p>
+          {ev?.partner && (
+            <div className="rv-rise mt-8 border-t border-silver/15 pt-6">
+              <p className="hud text-silver">{ev.partner.role}</p>
+              <div className="mt-3">
+                <PartnerLogoRow
+                  marks={ev.partner.marks}
+                  tone={blue ? "electric" : "crimson"}
+                  size="sm"
+                />
+              </div>
+            </div>
+          )}
         </Reveal>
         <div className="lg:col-span-7">
           <RegisterWizard

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { Button3D } from "./Button3D";
 import { Field } from "./Field";
+import { PartnerLogo } from "./PartnerLogo";
 import { Reveal, Line, SceneTag } from "./Reveal";
 import { Web } from "./Web";
 import { SpiderEmblem } from "./Logo";
@@ -69,7 +70,7 @@ export function PageHero({
         >
           <span className="h-px w-10 bg-current" /> {kicker}
         </p>
-        <h1 className="font-display mt-5 text-[18vw] sm:text-9xl xl:text-[11rem]">
+        <h1 className="font-display display-2 mt-5">
           <Line>{title}</Line>
           {accent && (
             <Line i={1} className={tone === "crimson" ? "text-crimson" : "text-electric-soft"}>
@@ -171,7 +172,7 @@ export function HallOfChampions({ heading = true }: { heading?: boolean }) {
         {heading && (
           <Reveal>
             <SceneTag n="05" label="Hall of Champions" />
-            <h2 className="font-display mt-6 text-[17vw] sm:text-9xl xl:text-[11rem]">
+            <h2 className="font-display display-1 mt-6">
               <Line>Hall of</Line>
               <Line i={1} className="text-metal">
                 Champions
@@ -338,7 +339,7 @@ export function Schedule({ heading = true }: { heading?: boolean }) {
       <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           {heading && (
-            <h2 className="font-display text-7xl sm:text-8xl xl:text-9xl">
+            <h2 className="font-display display-3">
               <Line>Two days.</Line>
               <Line i={1} className="text-metal">
                 One timeline.
@@ -497,45 +498,32 @@ export function Partners({ heading = true }: { heading?: boolean }) {
       <Reveal className="mx-auto max-w-[1320px]">
         {heading && (
           <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-display text-7xl sm:text-8xl xl:text-9xl">
+            <h2 className="font-display display-3">
               <Line>Powered by</Line>
               <Line i={1} className="text-metal">
                 allies
               </Line>
             </h2>
             <p className="rv-rise max-w-sm text-sm text-muted-foreground">
-              Proposed partners. Names are shown as text until each partnership and its official
-              logo are approved.
+              Official partner logos. Each partnership is being finalised, so no sponsorship
+              commitment is implied until it is confirmed.
             </p>
           </div>
         )}
         {/* Compact horizontal showcase — consistent cell sizing, subtle glass and metal. */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {PARTNERS.map((p, i) => {
-            const blue = p.universe === "innovation";
-            return (
-              <div key={p.name} className="rv-rise" style={{ "--i": i } as CSSProperties}>
-                <div className="glass relative flex h-24 items-center justify-center overflow-hidden rounded-[6px] px-4 sm:h-28">
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t to-transparent",
-                      blue ? "from-electric/22" : "from-crimson/22",
-                    )}
-                  />
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-platinum/25 to-transparent" />
-                  <span className="font-display text-metal relative text-center text-2xl leading-tight italic sm:text-[1.7rem]">
-                    {p.name}
-                  </span>
-                </div>
-                <p className="hud mt-2.5 text-center text-[0.7rem] text-silver">{p.focus}</p>
-              </div>
-            );
-          })}
+          {PARTNERS.map((p, i) => (
+            <PartnerLogo
+              key={p.name}
+              mark={p.mark}
+              tone={p.universe === "innovation" ? "electric" : "crimson"}
+              delay={i}
+              label={p.focus}
+            />
+          ))}
         </div>
         <p className="mt-8 text-center text-xs text-muted-foreground">
-          All partnerships are proposed · subject to approval. Official logos will appear once each
-          partnership is confirmed.
+          Official brand marks. All partnerships are proposed · subject to approval.
         </p>
         <div className="rv-rise mt-16 flex flex-col items-start gap-5 border-t border-silver/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-4xl text-platinum sm:text-5xl">
@@ -557,7 +545,7 @@ export function Faq() {
   return (
     <section id="faq" className="relative scroll-mt-24 px-5 py-24 sm:px-10">
       <Reveal className="mx-auto grid max-w-[1300px] gap-10 lg:grid-cols-12">
-        <h2 className="font-display text-7xl sm:text-8xl lg:col-span-4">
+        <h2 className="font-display display-3 lg:col-span-4">
           <Line>Know</Line>
           <Line i={1} className="text-crimson">
             before
@@ -628,7 +616,7 @@ export function FinalCta() {
         <div data-emblem className="mx-auto mt-8 h-20 w-20">
           <SpiderEmblem className="h-full w-full" />
         </div>
-        <h2 className="font-display mt-8 text-[17vw] sm:text-9xl xl:text-[12rem]">
+        <h2 className="font-display display-1 mt-8">
           <Line>Four experiences.</Line>
           <Line i={1} className="text-crimson">
             One multiverse.

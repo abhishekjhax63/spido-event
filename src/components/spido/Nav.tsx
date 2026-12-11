@@ -71,7 +71,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+      <header className="site-nav fixed inset-x-0 top-0 z-50">
         <nav
           aria-label="Main"
           className="glass mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-4 rounded-[5px] pr-2 pl-3 sm:h-16 sm:pr-3 sm:pl-5"
@@ -114,11 +114,12 @@ export function Nav() {
       {/* Mobile menu: web strands draw in from both corners, links slide up behind them. */}
       <div
         className={cn(
-          "rv fixed inset-0 z-40 flex flex-col justify-end bg-void/96 px-6 pb-10 backdrop-blur-xl transition-[clip-path] duration-700 ease-out lg:hidden",
+          "rv fixed inset-0 z-40 flex flex-col justify-end overflow-y-auto overscroll-contain bg-void/96 px-6 backdrop-blur-xl transition-[clip-path] duration-700 ease-out lg:hidden",
           open
             ? "is-in [clip-path:circle(150%_at_100%_0)]"
             : "pointer-events-none [clip-path:circle(0%_at_100%_0)]",
         )}
+        style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}
         aria-hidden={!open}
       >
         <Web draw className="absolute top-0 left-0 h-[70vw] w-[70vw] opacity-50" />
@@ -134,7 +135,7 @@ export function Nav() {
                 to={l.to}
                 tabIndex={open ? 0 : -1}
                 activeOptions={{ exact: l.to === "/" }}
-                className="font-display flex items-baseline gap-4 py-2 text-6xl text-platinum data-[status=active]:text-crimson"
+                className="font-display flex items-baseline gap-4 py-2 text-[clamp(2.25rem,9vw,3.75rem)] text-platinum data-[status=active]:text-crimson"
               >
                 <span className="hud text-silver">0{i + 1}</span>
                 {l.label}

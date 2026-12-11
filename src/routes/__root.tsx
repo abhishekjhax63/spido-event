@@ -4,6 +4,7 @@ import { Outlet, Link, createRootRouteWithContext } from "@tanstack/react-router
 import { Nav } from "@/components/spido/Nav";
 import { Footer } from "@/components/spido/Footer";
 import { PageTransition } from "@/components/spido/PageTransition";
+import { usePageMeta } from "@/lib/meta";
 
 function NotFoundComponent() {
   return (
@@ -34,6 +35,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  usePageMeta();
 
   return (
     <QueryClientProvider client={queryClient}>

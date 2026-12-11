@@ -2,6 +2,69 @@
 export type EventSlug = "free-fire" | "bgmi" | "hackathon" | "ai-masterclass";
 export type Universe = "gaming" | "innovation";
 
+/**
+ * An official partner brand mark. The artwork is supplied as-is; all presentation
+ * (glass base, metallic sweep, hover lift) lives in the PartnerLogo component, so
+ * nothing ever re-colours or distorts the official logo.
+ */
+export interface PartnerMark {
+  key: string;
+  name: string;
+  /** Path under /public. */
+  src: string;
+  /** Intrinsic pixel size — reserves space so the mark never causes layout shift. */
+  w: number;
+  h: number;
+  /** Full-bleed square marks are clipped to a rounded app-icon tile. */
+  tile?: boolean;
+  /** Dark-on-light marks sit on a neutral light plate so they stay legible on dark surfaces. */
+  lightPlate?: boolean;
+}
+
+/** The four supplied partner logos, centralised in public/assets/partners. */
+export const PARTNER_MARKS = {
+  fragnado: {
+    key: "fragnado",
+    name: "Fragnado eSports",
+    src: "/assets/partners/fragnado.png",
+    w: 512,
+    h: 512,
+    tile: true,
+  } satisfies PartnerMark,
+  buyhatke: {
+    key: "buyhatke",
+    name: "Buyhatke",
+    src: "/assets/partners/buyhatke.png",
+    w: 512,
+    h: 512,
+    tile: true,
+  } satisfies PartnerMark,
+  aws: {
+    key: "aws",
+    name: "AWS",
+    src: "/assets/partners/aws.jpg",
+    w: 1200,
+    h: 700,
+    lightPlate: true,
+  } satisfies PartnerMark,
+  fireblaze: {
+    key: "fireblaze",
+    name: "Fireblaze",
+    src: "/assets/partners/fireblaze.svg",
+    w: 100,
+    h: 100,
+    tile: true,
+  } satisfies PartnerMark,
+} as const;
+
+/** Official brand marks. Names are never replaced with an invented sponsorship claim. */
+export interface PartnerEntry {
+  name: string;
+  focus: string;
+  universe: Universe;
+  mark: PartnerMark;
+}
+
 export interface SpidoEvent {
   slug: EventSlug;
   name: string;
@@ -17,7 +80,7 @@ export interface SpidoEvent {
   summary: string;
   facts: string[];
   cta: string;
-  partner?: { name: string; role: string };
+  partner?: { name: string; role: string; marks: PartnerMark[] };
 }
 
 const GAMING_FACTS = [
@@ -44,7 +107,11 @@ export const EVENTS: SpidoEvent[] = [
     summary: "Squad battle royale, played offline on campus.",
     facts: GAMING_FACTS,
     cta: "Register Squad",
-    partner: { name: "Fragnado eSports", role: "Proposed gaming partner · subject to approval" },
+    partner: {
+      name: "Fragnado eSports",
+      role: "Proposed gaming partner · subject to approval",
+      marks: [PARTNER_MARKS.fragnado],
+    },
   },
   {
     slug: "bgmi",
@@ -59,7 +126,11 @@ export const EVENTS: SpidoEvent[] = [
     summary: "Four-player tactical battleground, played offline on campus.",
     facts: GAMING_FACTS,
     cta: "Register Squad",
-    partner: { name: "Fragnado eSports", role: "Proposed gaming partner · subject to approval" },
+    partner: {
+      name: "Fragnado eSports",
+      role: "Proposed gaming partner · subject to approval",
+      marks: [PARTNER_MARKS.fragnado],
+    },
   },
   {
     slug: "hackathon",
@@ -85,7 +156,11 @@ export const EVENTS: SpidoEvent[] = [
       "Networking and marketing opportunities",
     ],
     cta: "Register Now",
-    partner: { name: "Buyhatke", role: "Proposed hackathon partner · subject to approval" },
+    partner: {
+      name: "Buyhatke",
+      role: "Proposed hackathon partner · subject to approval",
+      marks: [PARTNER_MARKS.buyhatke],
+    },
   },
   {
     slug: "ai-masterclass",
@@ -110,6 +185,7 @@ export const EVENTS: SpidoEvent[] = [
     partner: {
       name: "Fireblaze · AWS",
       role: "Proposed learning and technology partners · subject to approval",
+      marks: [PARTNER_MARKS.fireblaze, PARTNER_MARKS.aws],
     },
   },
 ];
@@ -243,11 +319,12 @@ export const SCHEDULE = [
   },
 ];
 
-export const PARTNERS = [
-  { name: "Buyhatke", focus: "Hackathon", universe: "innovation" as Universe },
-  { name: "Fragnado eSports", focus: "Gaming", universe: "gaming" as Universe },
-  { name: "AWS", focus: "Technology", universe: "innovation" as Universe },
-  { name: "Fireblaze", focus: "AI & Learning", universe: "innovation" as Universe },
+/** Partner roster. Fragnado → Gaming, Buyhatke → E-Commerce Hackathon, AWS & Fireblaze → Technology & Learning. */
+export const PARTNERS: PartnerEntry[] = [
+  { name: "Fragnado eSports", focus: "Gaming Championship", universe: "gaming", mark: PARTNER_MARKS.fragnado },
+  { name: "Buyhatke", focus: "E-Commerce Hackathon", universe: "innovation", mark: PARTNER_MARKS.buyhatke },
+  { name: "AWS", focus: "Technology & Cloud", universe: "innovation", mark: PARTNER_MARKS.aws },
+  { name: "Fireblaze", focus: "AI & Learning", universe: "innovation", mark: PARTNER_MARKS.fireblaze },
 ];
 
 export const FAQ = [

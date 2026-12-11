@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button3D } from "@/components/spido/Button3D";
+import { PartnerLogoRow } from "@/components/spido/PartnerLogo";
 import { PageHero } from "@/components/spido/Misc";
 import { Rounds } from "@/components/spido/Innovation";
 import { Reveal } from "@/components/spido/Reveal";
@@ -209,13 +210,18 @@ function EventPage() {
                   <dd className="text-platinum">Announcing Soon</dd>
                 </div>
               )}
-              {e.partner && (
-                <div className="flex flex-col gap-1 border-t border-silver/15 pt-4">
-                  <dt className="text-silver">{e.partner.role}</dt>
-                  <dd className="font-display text-3xl text-platinum italic">{e.partner.name}</dd>
-                </div>
-              )}
             </dl>
+            {e.partner && (
+              <div className="mt-6 border-t border-silver/15 pt-6">
+                <PartnerLogoRow
+                  marks={e.partner.marks}
+                  tone={red ? "crimson" : "electric"}
+                  size="sm"
+                />
+                <p className="hud mt-3 text-silver">{e.partner.role}</p>
+                <p className="font-display mt-1 text-3xl text-platinum italic">{e.partner.name}</p>
+              </div>
+            )}
             <Button3D
               asChild
               variant={red ? "crimson" : "electric"}

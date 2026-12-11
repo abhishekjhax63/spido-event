@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button3D } from "./Button3D";
+import { PartnerLogo } from "./PartnerLogo";
 import { Reveal, Line, SceneTag } from "./Reveal";
 import { AiWebCore, type SceneHandle } from "./three-scenes";
 import { Dust } from "./Dust";
 import { MEDIA } from "@/data/media";
-import { getEvent, HACKATHON_GROUPS, HACKATHON_ROUNDS } from "@/data/events";
+import { getEvent, HACKATHON_GROUPS, HACKATHON_ROUNDS, PARTNER_MARKS } from "@/data/events";
 import { parallax, useGsap } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +35,7 @@ export function Hackathon() {
       <Reveal className="relative mx-auto max-w-[1320px]">
         <SceneTag n="03" label="Day 02 — E-Commerce Hackathon" tone="electric" />
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-12">
-          <h2 className="font-display text-[17vw] sm:text-8xl lg:col-span-7 xl:text-[9.5rem]">
+          <h2 className="font-display display-2 lg:col-span-7">
             <Line>Build what</Line>
             <Line i={1} className="text-electric-soft">
               doesn't exist
@@ -75,9 +76,12 @@ export function Hackathon() {
             <p className="hud rv-rise text-silver">
               Proposed hackathon partner · subject to approval
             </p>
-            <p className="font-display rv-rise mt-3 text-7xl text-platinum italic sm:text-8xl">
-              Buyhatke
-            </p>
+            <PartnerLogo
+              mark={PARTNER_MARKS.buyhatke}
+              tone="electric"
+              size="lg"
+              className="mt-4 w-fit"
+            />
             <p className="rv-rise mt-8 border-l-2 border-electric pl-4 text-sm text-silver">
               Hackathon registration fee and team size:{" "}
               <span className="text-platinum">To Be Announced</span>.
@@ -239,7 +243,7 @@ export function Rounds() {
     <section className="relative overflow-hidden px-5 pb-24 sm:px-10 lg:pb-36">
       <Reveal className="mx-auto max-w-[1320px]">
         <p className="hud rv-rise text-electric-soft">Three rounds · one pathway</p>
-        <h2 className="font-display mt-4 text-6xl sm:text-8xl">
+        <h2 className="font-display display-3 mt-4">
           <Line>
             Ideate. Build. <span className="text-electric-soft">Pitch.</span>
           </Line>
@@ -497,7 +501,7 @@ export function AiMasterclass() {
         <Reveal>
           <SceneTag n="04" label="Day 02 — AI Masterclass" tone="electric" />
           <div className="mt-6 grid items-end gap-6 lg:grid-cols-12">
-            <h2 className="font-display text-[15vw] sm:text-7xl lg:col-span-7 xl:text-[6rem]">
+            <h2 className="font-display display-2 lg:col-span-7">
               <Line>AI Masterclass</Line>
             </h2>
             <p className="rv-rise text-sm text-silver lg:col-span-5">
@@ -600,20 +604,20 @@ export function AiMasterclass() {
               <AiWebCore className="h-[62svh] min-h-[400px] w-full" onScene={onScene} />
               <WebShot />
             </div>
-            <dl className="hud mt-4 flex flex-wrap justify-end gap-x-10 gap-y-3 text-silver">
+            <dl className="mt-4 flex flex-wrap items-center justify-end gap-x-10 gap-y-4">
               <div>
-                <dt>Learning · proposed</dt>
-                <dd className="font-display mt-1 text-3xl tracking-normal text-platinum italic">
-                  Fireblaze
+                <dt className="hud text-silver">Learning · proposed</dt>
+                <dd className="mt-2">
+                  <PartnerLogo mark={PARTNER_MARKS.fireblaze} tone="electric" size="md" />
                 </dd>
               </div>
               <div>
-                <dt>Technology · proposed</dt>
-                <dd className="font-display mt-1 text-3xl tracking-normal text-platinum italic">
-                  AWS
+                <dt className="hud text-silver">Technology · proposed</dt>
+                <dd className="mt-2">
+                  <PartnerLogo mark={PARTNER_MARKS.aws} tone="electric" size="md" />
                 </dd>
               </div>
-              <div className="self-end text-muted-foreground">Subject to approval</div>
+              <div className="hud self-end text-muted-foreground">Subject to approval</div>
             </dl>
           </div>
         </div>

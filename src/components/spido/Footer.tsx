@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { SpiderEmblem, Wordmark } from "./Logo";
 import { Button3D } from "./Button3D";
+import { PartnerLogo } from "./PartnerLogo";
 import { Reveal, Line } from "./Reveal";
 import { Web } from "./Web";
 import { EVENTS, PARTNERS } from "@/data/events";
@@ -17,7 +18,7 @@ export function Footer() {
         />
         <div className="pointer-events-none absolute top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-crimson/20 blur-[110px]" />
         <SpiderEmblem className="rv-rise relative h-44 w-44 drop-shadow-[0_20px_40px_var(--void)] sm:h-56 sm:w-56" />
-        <h2 className="font-display relative mt-10 text-5xl sm:text-7xl lg:text-8xl">
+        <h2 className="font-display display-3 relative mt-10">
           <Line>Your next move</Line>
           <Line i={1} className="text-metal">
             changes everything.
@@ -62,9 +63,18 @@ export function Footer() {
           </Link>
         </FooterCol>
         <FooterCol title="Proposed partners">
-          {PARTNERS.map((p) => (
-            <span key={p.name}>{p.name}</span>
-          ))}
+          <ul className="flex flex-wrap gap-3">
+            {PARTNERS.map((p, i) => (
+              <li key={p.name}>
+                <PartnerLogo
+                  mark={p.mark}
+                  tone={p.universe === "innovation" ? "electric" : "crimson"}
+                  size="sm"
+                  delay={i}
+                />
+              </li>
+            ))}
+          </ul>
           <span className="text-xs text-muted-foreground/70">
             All partnerships subject to approval.
           </span>

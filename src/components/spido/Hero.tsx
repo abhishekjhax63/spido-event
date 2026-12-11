@@ -155,7 +155,7 @@ export function Hero({ play }: { play: boolean }) {
         data-ui
         className="relative z-10 mx-auto mt-auto flex w-full max-w-[1320px] flex-col gap-5 px-5 pb-8 sm:px-10 sm:pb-12"
       >
-        <p className="font-display text-[11vw] leading-[0.9] text-platinum [text-shadow:0_2px_22px_color-mix(in_oklab,var(--void)_85%,transparent)] sm:text-5xl lg:text-6xl">
+        <p className="font-display display-4 leading-[0.9] text-platinum [text-shadow:0_2px_22px_color-mix(in_oklab,var(--void)_85%,transparent)]">
           Play. Build. <span className="text-crimson">Innovate.</span>
         </p>
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-silver [text-shadow:0_1px_10px_color-mix(in_oklab,var(--void)_85%,transparent)]">
